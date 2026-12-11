@@ -768,6 +768,18 @@ export const replayVideos: ReplayVideo[] = [
     playedAt: "2022-11-20",
   },
   {
+    playlistId: "PLJ7YHi3dfHOA",
+    trpgSystemName: "クトゥルフ神話TRPG 7版",
+    scenarioName: "AI's",
+    characters: [
+      { characterName: "富嶽 雷理", playerName: "Qurioth" },
+      { characterName: "木古都 律", playerName: "しおり" },
+      { characterName: "白田 卓志", playerName: "ちよこ" },
+    ],
+    gmName: "リアン",
+    playedAt: "2022-11-04, 2022-11-05",
+  },
+  {
     playlistId: "PLrdFEBvtujbYo_7nqSlpPc39rR4AjOkEh",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "杉山屋敷怪異譚",
