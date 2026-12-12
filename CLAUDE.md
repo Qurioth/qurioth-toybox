@@ -29,6 +29,8 @@ CI もそこから読み取る([ADR-0010](docs/adr/0010-adopt-mise-for-node-vers
 ## 技術スタック
 
 - Next.js 16 (App Router) / React 19 / TypeScript (strict)
+  - Next.js の API や規約は、インストール済みのバージョンに同梱された `node_modules/next/dist/docs/` の
+    ドキュメントで確かめる(学習データの古い書き方を前提にしない)。
 - Tailwind CSS 3 系 + `tailwind-merge` / `tailwindcss-animate` / `tailwindcss-animated`
 - UI 部品: `@headlessui/react`, `lucide-react`, `@heroicons/react`, `react-icons`
 - `flowbite` は **Tailwind プラグインとしてのみ**使用している。JS コンポーネントは import して

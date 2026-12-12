@@ -15,8 +15,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6.0.3
 
+      # Node.js 25 以降は Corepack を同梱しないため、npm から入れてから有効にする(ADR-0018)
       - name: Enable Corepack
-        run: corepack enable
+        run: |
+          npm install -g corepack@latest
+          corepack enable
 
       - name: Read Node.js version from mise.toml
         id: mise

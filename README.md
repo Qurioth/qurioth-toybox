@@ -10,13 +10,19 @@ TRPG(テーブルトークRPG)のセッションの準備・記録に使う小�
 
 - [mise](https://mise.jdx.dev/) — Node.js のバージョンを `mise.toml` で固定している
   ([ADR-0010](docs/adr/0010-adopt-mise-for-node-version.md))
-- pnpm は mise では入れない。Node.js に付属する Corepack が、`package.json` の `packageManager` で
-  固定したバージョンを使う([ADR-0004](docs/adr/0004-migrate-yarn-to-pnpm.md))
+- pnpm は mise では入れない。Corepack が、`package.json` の `packageManager` で
+  固定したバージョンを使う([ADR-0004](docs/adr/0004-migrate-yarn-to-pnpm.md))。
+  Node.js 25 以降は Corepack が付属しないので、npm から入れる
+  ([ADR-0018](docs/adr/0018-dependency-update-2026-12.md))
 
 ## 初回のセットアップ
 
 ```bash
 mise install
+```
+
+```bash
+npm install -g corepack@latest
 ```
 
 ```bash
@@ -32,6 +38,8 @@ pnpm install
 ```
 
 - `mise install`: `mise.toml` の Node.js を入れる。
+- `npm install -g corepack@latest`: Corepack を入れる。Node.js ごとに入るので、Node.js のバージョンを
+  上げたときもやり直す。
 - `corepack enable`: `pnpm` コマンドを使えるようにする。Node.js のバージョンを上げたときもやり直す。
 - `mise reshim`: Corepack が作った `pnpm` を mise 経由で呼べるようにする。
 
