@@ -23,7 +23,7 @@ const toScenarioInfo = ({
 
 /**
  * 詳細画面の本文。専用ページがあればそれを、なければ従来の整形表示を出し、
- * どちらにも権利表記を付ける(specs/005-scenario/contracts/detail-view.md 1 章)
+ * どちらにも権利表記を付ける
  */
 const ScenarioDetailBody = async ({ scenario }: { scenario?: Scenario }) => {
   const copyrightNotice = isCthulhuScenario(scenario?.system) && (

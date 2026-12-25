@@ -83,8 +83,7 @@ const findCover = (
 
 /**
  * リストの全文を読む。パスの行は前後の空白と `"` を取り除き、区切りを `\` に揃える。
- * `sourceRoot` の下を指す絶対パスは相対パスに直し、その結果を `rewrittenText` で返す
- * (specs/009-photograph/research.md R8)。
+ * `sourceRoot` の下を指す絶対パスは相対パスに直し、その結果を `rewrittenText` で返す。
  */
 export const parsePhotoList = (
   text: string,
@@ -175,7 +174,7 @@ export const parsePhotoList = (
 
 /**
  * 似た写真を比べるための値。8×8 の明るさ(行ごとに左から右)から平均を引き、長さ 1 に揃える。
- * 2枚の値の内積が、明るさの並びの相関(-1〜1)になる(research R9)。
+ * 2枚の値の内積が、明るさの並びの相関(-1〜1)になる。
  * 一面同じ明るさの画像は、どの画像とも相関 0 になる。
  */
 export const similarityVector = (pixels: ArrayLike<number>): number[] => {
@@ -192,9 +191,12 @@ export const similarityVector = (pixels: ArrayLike<number>): number[] => {
 export const correlation = (a: number[], b: number[]): number =>
   a.reduce((sum, value, index) => sum + value * b[index], 0);
 
-/** 連写とみなす撮影時刻の差の上限(秒)。research R9 */
+/**
+ * 連写とみなす撮影時刻の差の上限(秒)。明るさの相関だけでは、別の被写体(30分差のチンアナゴと
+ * ペンギン)でも連写の組と同じ 0.84 になり区別できなかったため、撮影時刻で候補を絞る
+ */
 export const SIMILAR_WINDOW_SECONDS = 30;
-/** 連写とみなす相関の下限。research R9 */
+/** 連写とみなす相関の下限。人物が少し動いただけの連写の2枚で 0.84 だった */
 export const SIMILAR_CORRELATION = 0.6;
 
 /**

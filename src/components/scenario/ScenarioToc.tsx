@@ -22,7 +22,7 @@ const toId = (text: string, used: Set<string>) => {
 
 /**
  * 本文([data-scenario-body])の h2 と data-toc 付きの見出しを集めて目次にする。
- * data-toc 見出しは直前の h2 の下に入れ子にする(contracts/detail-view.md 3 章)。
+ * data-toc 見出しは直前の h2 の下に入れ子にする。
  * id の無い見出しや重複した id には、ここで一意の id を付ける
  */
 const collectTocItems = (): TocItem[] => {
@@ -85,7 +85,7 @@ const TocList = ({
 
 /**
  * 構造化表示の目次。lg 以上は本文の横に常に表示し、
- * lg 未満は右下のボタンから開くパネルにする(contracts/detail-view.md 3 章)
+ * lg 未満は右下のボタンから開くパネルにする
  */
 const ScenarioToc = () => {
   const [items, setItems] = useState<TocItem[]>([]);

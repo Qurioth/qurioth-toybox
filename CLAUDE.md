@@ -136,34 +136,16 @@ NPC・神話生物のステータス表記、正気度の書式、改行の入�
   `__tests__/` のような別ツリーは作らない)。
 - `describe` / `it` / `expect` は `vitest` から明示 import する(グローバル化しない)。
 - カバレッジの数値目標は設定しない。個人開発のスコープに見合わない重厚なテスト基盤を
-  目的化しない(`.specify/memory/constitution.md` 原則6)。
+  目的化しない。
 
-## 開発フロー(Spec-Driven Development)
+## 開発の進め方
 
-このプロジェクトでは、ある程度まとまった機能追加・変更について
-[spec-driven development (SDD)](docs/adr/0009-adopt-official-spec-kit-cli.md) を採用する。
-[spec-kit](https://github.com/github/spec-kit) 公式CLI(`uv tool install specify-cli` で導入)を
-使い、`.claude/skills/speckit-*` のスキルと `.specify/` のテンプレート・スクリプトで運用する。
-
-spec は **画面(ルート)ごと** に作り、`specs/<番号>-<画面slug>/` を画面と1対1で対応させる
-([ADR-0013](docs/adr/0013-spec-per-screen.md))。既存画面の改修では新しいディレクトリを作らず、
-その画面の `spec.md` を更新する。画面に紐づかない横断的な判断(テスト戦略、CI構成など)は
-spec ではなく [ADR](docs/adr/) に記録する。
-
-1. `/speckit-specify` — 何を・なぜ作るかを `specs/<番号>-<画面slug>/spec.md` にまとめる
-   (実装方法は書かない)。
-2. `/speckit-plan` — 技術方針を `plan.md` に落とし込む。
-3. `/speckit-tasks` — 実行可能な作業単位に分解する。
-4. 必要に応じて `/speckit-clarify`(曖昧点の解消)、`/speckit-analyze`(spec/plan/tasksの整合性
-   チェック)、`/speckit-checklist`(品質チェックリスト作成)を挟む。
-5. `/speckit-implement` — tasks.md に沿って実装する。実装途中で仕様と乖離した既存コードがあれば
-   `/speckit-converge` で残作業を棚卸しできる。
-6. 必要なら [ADR](docs/adr/) に大きな技術判断を記録する。
-
-spec/plan/tasksのテンプレートは公式のもの(英語の見出し構造、ユーザーストーリーの優先度付け
-P1/P2/P3、`FR-XXX`/`SC-XXX`形式の要件・成功基準など)を使うが、実際に書く内容は日本語でよい。
-小さな修正(typo、微調整、依存更新など)にはこのフローは不要。プロジェクトの原則は
-[.specify/memory/constitution.md](.specify/memory/constitution.md) を参照。
+- 依頼された機能に必要十分な実装だけを行う。将来を見越した抽象化・設定項目・汎用化は、求められない
+  限り足さない。
+- まとまった機能追加・変更は、実装の前に方針をまとめてオーナーに確かめる(プランモードなど)。
+  計画の文書はリポジトリに残さない([ADR-0019](docs/adr/0019-drop-spec-kit.md))。
+- 後から必要になる知識は、使う場所の近くに書く。実装の理由や「あえてやらないこと」はコードの
+  コメント、手順や書式は対象ディレクトリの README、後戻りにコストがかかる判断は ADR。
 
 ## Architecture Decision Records (ADR)
 

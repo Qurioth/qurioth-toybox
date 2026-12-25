@@ -19,10 +19,32 @@ src/data/photograph/
 
 ## 初回だけ
 
-- `.env.local` に `PHOTO_SOURCE_ROOT`・`R2_ACCOUNT_ID`・`R2_ACCESS_KEY_ID`・`R2_SECRET_ACCESS_KEY`・
-  `R2_BUCKET` を書く。
-- Worker をデプロイし、表示された URL を `src/constants/photograph.ts` の `PHOTO_BASE_URL` に書く
-  (`pnpm dlx wrangler deploy --config workers/photo/wrangler.jsonc`)。
+1. Cloudflare のアカウントで R2 のバケットを作る(例: `qurioth-photos`)。
+2. R2 の API トークンを、そのバケットへの「オブジェクトの読み書き」だけを許可して発行する。
+3. `.env.local` に書く。
+
+   ```
+   PHOTO_SOURCE_ROOT=F:\Pictures
+   R2_ACCOUNT_ID=...
+   R2_ACCESS_KEY_ID=...
+   R2_SECRET_ACCESS_KEY=...
+   R2_BUCKET=qurioth-photos
+   ```
+
+4. `workers/photo/wrangler.jsonc` のバケット名を `R2_BUCKET` に合わせ、Worker をデプロイする。
+
+   ```bash
+   pnpm dlx wrangler login
+   pnpm dlx wrangler deploy --config workers/photo/wrangler.jsonc
+   ```
+
+5. 表示された `https://....workers.dev` の URL を `src/constants/photograph.ts` の
+   `PHOTO_BASE_URL` に書く。
+
+Worker を変えたら、デプロイ後に `curl -I <Worker の URL>/<キー>-640.webp` で確かめる(Worker の
+テストは書いていない)。上げた画像のパスで 200 と `Content-Type: image/webp`・
+`Cache-Control: public, max-age=31536000, immutable` が返り、形の違うパスで 404、`POST` で 405 が
+返ればよい。
 
 ## アルバムを作る・写真を足す
 
@@ -64,11 +86,15 @@ src/data/photograph/
 
 ## うまくいかないとき
 
+書き間違いが1件でもあれば、何もアップロードせずに終わる。アップロードの途中で失敗したときは、
+アルバムデータを書き出さずに止まる(公開中の内容は変わらない)ので、そのまま再実行してよい。
+元の写真は読むだけで、移動・変更・削除はしない。
+
 - `.env.local に ... を書いてください`: その項目が空。
 - `n行目: ファイルが見つかりません`: パスの打ち間違いか、元の写真のフォルダ名が変わった。
 - `n行目: NX Studio で JPG に書き出してください`: NEF しかない。NX Studio で同じフォルダに JPG を
   書き出す。
 - `n行目: 表紙(# cover:)に…`: `# cover:` の写真がリストに無いか、同じファイル名の写真が複数ある。
 - `pnpm` が「No version is set for shim」で動かない: `corepack pnpm photo:sync ...` で実行する。
-
-詳しい仕様は [specs/009-photograph/contracts/photo-sync-cli.md](../../../specs/009-photograph/contracts/photo-sync-cli.md)。
+- 似ている写真のまとまり方が合わない: `src/utils/photo-list-utils.ts` の `SIMILAR_WINDOW_SECONDS` と
+  `SIMILAR_CORRELATION` を調整する(知らせるだけで、写真は消さない)。

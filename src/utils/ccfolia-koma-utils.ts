@@ -3,7 +3,7 @@ import type { ScenarioNpc, StatEntry } from "@/types/scenario-npc";
 /**
  * CCFOLIA の Clipboard API (beta, v1.19.0) のキャラクターデータ。
  * https://docs.ccfolia.com/developer-api/clipboard-api
- * iconUrl には外部の画像を設定できないため含めない(specs/005-scenario/contracts/ccfolia-koma.md)
+ * iconUrl には外部の画像を設定できないため含めない。項目の対応は src/scenarios/README.md 7 章
  */
 export type CharacterClipboardData = {
   kind: "character";

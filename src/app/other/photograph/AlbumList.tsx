@@ -26,7 +26,7 @@ const AlbumList = ({ albums }: { albums: Record<string, Album> }) => {
             href={`/other/photograph/${slug}`}
             className="overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-sm transition hover:shadow-md dark:border-slate-700 dark:bg-slate-800"
           >
-            {/* biome-ignore lint/performance/noImgElement: Worker から配信する WebP を、取り込み時に決めた幅のまま出す(research R3) */}
+            {/* biome-ignore lint/performance/noImgElement: Worker から配信する WebP を、取り込み時に決めた幅のまま出す */}
             <img
               src={photoUrl(cover.key, 640)}
               width={cover.width}

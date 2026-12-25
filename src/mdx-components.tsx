@@ -27,7 +27,7 @@ import StatGrid from "@/components/scenario/StatGrid";
 
 /**
  * MDX(シナリオの専用ページ)の要素の見た目と、import せずに使える部品
- * (specs/005-scenario/contracts/mdx-page.md 3 章)
+ * (一覧は src/scenarios/README.md 3・4 章)
  */
 const components: MDXComponents = {
   h2: ScenarioH2,

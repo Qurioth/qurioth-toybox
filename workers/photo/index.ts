@@ -1,11 +1,14 @@
 /**
- * 写真を R2 から配信する Cloudflare Worker(ADR-0017、specs/009-photograph/contracts/photo-worker.md)。
+ * 写真を R2 から配信する Cloudflare Worker(ADR-0017)。
  *
  * GET / HEAD で `/<16文字の16進数>-(640|1280).webp` のときだけ R2 から返す。一覧の取得や書き込みは
  * できない。デプロイは `pnpm dlx wrangler deploy --config workers/photo/wrangler.jsonc`。
  */
 
-/** この Worker が使う R2 の機能だけを書いた型(@cloudflare/workers-types は入れない。research R7) */
+/**
+ * この Worker が使う R2 の機能だけを書いた型。リポジトリ全体の型チェックと食い違うため、
+ * @cloudflare/workers-types は入れない
+ */
 type Env = {
   PHOTOS: {
     get(

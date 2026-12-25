@@ -1,6 +1,6 @@
 import ZoomableImage from "./ZoomableImage";
 
-/** キャプション付きの図。地図などを崩さずに載せ、選ぶと原寸で開く(FR-025) */
+/** キャプション付きの図。地図などを崩さずに載せ、選ぶと原寸で開く */
 const Figure = ({
   src,
   alt,

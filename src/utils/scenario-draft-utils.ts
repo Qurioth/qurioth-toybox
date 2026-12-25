@@ -1,8 +1,14 @@
 /**
  * 既存のシナリオ本文 Markdown から、専用ページ(src/scenarios/<slug>/)の下書きを作る。
- * 変換の規則は specs/005-scenario/data-model.md「下書きへの変換」。
+ *
+ * - 人物の `###` は npcs.ts のデータと `<NpcCard>` に、人物以外の能力値の段落は `<StatGrid>` にする。
+ * - ED・その他報酬・魔導書は、それぞれの部品にする。それ以外は Markdown のまま残す。
+ * - 解釈できない記述は捨てずに Markdown として残す。技能は、並べ直して元の文字列に戻る場合だけ
+ *   データにし、戻らなければ小節のまま残す。
+ * - `npcs` のキーは立ち絵のファイル名から作り、なければ npc1、npc2 … とする。
+ *
  * scripts/create-scenario-draft.ts から Node で直接実行されるため、相対 import は `.ts` 付きで書き、
- * 型は `import type` にする。`@/` のエイリアスは使わない(research.md R10)。
+ * 型は `import type` にする。`@/` のエイリアスは使わない(ADR-0016)。
  */
 
 import type {

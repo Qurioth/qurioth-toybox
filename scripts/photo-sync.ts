@@ -4,8 +4,8 @@
  *   pnpm photo:sync <slug> [--dry-run] [--prune]
  *   pnpm photo:sync --all [--dry-run] [--prune]
  *
- * リストは src/data/photograph/albums/<slug>.txt(git 管理外)。書式と振る舞いは
- * specs/009-photograph/contracts/photo-sync-cli.md を参照。リストの読み方と似た写真の見分け方は
+ * リストは src/data/photograph/albums/<slug>.txt(git 管理外)。書式と使い方は
+ * src/data/photograph/README.md を参照。リストの読み方と似た写真の見分け方は
  * src/utils/photo-list-utils.ts が行い、このスクリプトはファイル・sharp・R2 とのやり取りを受け持つ。
  * Node.js 24 の型の除去でそのまま実行するため、相対 import は `.ts` 付きで書く。
  */
@@ -257,7 +257,7 @@ const inspect = async (slug: string): Promise<Plan | null> => {
 
 // ---- 圧縮 ----
 
-/** 幅ごとの WebP を作る。撮影情報は書き出さない(keepMetadata を呼ばない。research R4) */
+/** 幅ごとの WebP を作る。撮影情報は書き出さない(keepMetadata を呼ばない) */
 const compress = async (file: string) =>
   Promise.all(
     PHOTO_WIDTHS.map(async (width) => {
@@ -348,7 +348,7 @@ const writeIndex = () => {
   );
 };
 
-/** 生成したファイルを Biome で整形する(CI の format:check を通すため。research R10) */
+/** 生成したファイルを Biome で整形する(CI の format:check を通すため) */
 const formatFiles = (files: string[]) => {
   const biome = path.join(
     root,
