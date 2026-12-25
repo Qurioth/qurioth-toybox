@@ -49,7 +49,7 @@ export type NpcPortrait = {
 
 /**
  * 専用ページの NPC・神話生物 1 体分のデータ。NPC カードの表示と CCFOLIA のコマは
- * このデータから作る(specs/005-scenario/data-model.md)
+ * このデータから作る(書き方は src/scenarios/README.md 5 章)
  */
 export type ScenarioNpc = {
   name: string;

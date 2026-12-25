@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 const toId = (text: string) => text.trim().replace(/\s+/g, "-");
 
-/** 描写(読み上げ文)。GM がそのまま読み上げる描写を枠で囲む(FR-022) */
+/** 描写(読み上げ文)。GM がそのまま読み上げる描写を枠で囲む */
 export const ReadAloud = ({ children }: { children?: ReactNode }) => (
   <aside
     data-notation="read-aloud"
@@ -16,7 +16,7 @@ export const ReadAloud = ({ children }: { children?: ReactNode }) => (
   </aside>
 );
 
-/** エンディング。番号と名称を分けた見出しにする(FR-024) */
+/** エンディング。番号と名称を分けた見出しにする */
 export const Ending = ({
   number,
   name,
@@ -44,7 +44,7 @@ export const Ending = ({
   </section>
 );
 
-/** その他報酬。エンディングと区別した見た目にする(FR-024) */
+/** その他報酬。エンディングと区別した見た目にする */
 export const Reward = ({
   title = "その他報酬",
   children,
@@ -64,7 +64,7 @@ export const Reward = ({
   </section>
 );
 
-/** 魔導書・アーティファクトのカード(FR-023) */
+/** 魔導書・アーティファクトのカード */
 export const Tome = ({
   name,
   kana,

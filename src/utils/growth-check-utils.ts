@@ -44,7 +44,8 @@ const parseCheckRoll = (content: string): ParsedCheckRoll | null => {
 
 /**
  * 除外判定に使う技能名のコア。【目星】と 目星 の両方を同じ技能として扱うために
- * 外側の墨付き括弧だけ外す。一覧に載せる技能名そのものは正規化しない(FR-029)。
+ * 外側の墨付き括弧だけ外す。一覧に載せる技能名そのものは正規化しない
+ * (表記ゆれをまとめるかどうかは、利用者が見て判断する)。
  */
 const skillCore = (skill: string) => skill.replace(/^【|】$/g, "");
 

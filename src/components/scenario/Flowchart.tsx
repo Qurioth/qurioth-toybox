@@ -20,7 +20,7 @@ const useHtmlDarkClass = () => {
 };
 
 /**
- * Mermaid 記法のフローチャート(FR-026)。mermaid は図のあるページでだけ読み込む。
+ * Mermaid 記法のフローチャート。mermaid は図のあるページでだけ読み込む。
  * 図が画面より大きいときは枠の中だけでスクロールする
  */
 const Flowchart = ({

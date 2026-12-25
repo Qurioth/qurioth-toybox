@@ -44,7 +44,7 @@ const GalleryPhoto = ({
           画像の読み込みに失敗しました
         </div>
       ) : (
-        // biome-ignore lint/performance/noImgElement: Worker から配信する WebP を srcset で出し分ける(research R3)
+        // biome-ignore lint/performance/noImgElement: Worker から配信する WebP を srcset で出し分ける
         <img
           src={photoUrl(photo.key, 640)}
           srcSet={photoSrcSet(photo)}
@@ -64,9 +64,9 @@ const GalleryPhoto = ({
 };
 
 /**
- * アルバムの写真を、行ごとに高さを揃えて並べる(research R1)。
- * 表示幅を測るまでは並べず、場所だけ確保する(research R2)。
- * 20枚ずつ表示し、一覧の下の目印が画面に近づいたら続きを足す(research R12)。
+ * アルバムの写真を、行ごとに高さを揃えて並べる。
+ * 表示幅を測るまでは並べず、場所だけ確保する(並んだ写真が開いた直後に組み直されるのを防ぐ)。
+ * 20枚ずつ表示し、一覧の下の目印が画面に近づいたら続きを足す。
  */
 const PhotoGallery = ({
   photos,

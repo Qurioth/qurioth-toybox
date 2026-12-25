@@ -10,7 +10,7 @@ const MESSAGES = {
   failed: "コピーできませんでした",
 } as const;
 
-/** NPC を CCFOLIA のコマとしてクリップボードにコピーする(contracts/ccfolia-koma.md) */
+/** NPC を CCFOLIA のコマとしてクリップボードにコピーする */
 const CopyKomaButton = ({ npc }: { npc: ScenarioNpc }) => {
   const [result, setResult] = useState<keyof typeof MESSAGES>();
 

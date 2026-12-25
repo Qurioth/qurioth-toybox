@@ -4,7 +4,7 @@ TRPG(テーブルトークRPG)のセッションの準備・記録に使う小�
 個人サイトです。Next.js(App Router)で作っています。
 
 開発の進め方・ディレクトリ構成・コーディング規約は [CLAUDE.md](CLAUDE.md)、技術的な判断の経緯は
-[docs/adr/](docs/adr/)、画面ごとの仕様は [specs/](specs/) にまとめています。
+[docs/adr/](docs/adr/) にまとめています。
 
 ## 必要なもの
 

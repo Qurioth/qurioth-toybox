@@ -33,7 +33,7 @@ export type Scenario = ScenarioInfo & {
   summary: string;
   /** 未移行のシナリオの本文。専用ページへ移行したら削除する */
   markdown?: string;
-  /** 専用ページ(src/scenarios/<slug>)。あれば詳細画面はこれを表示する(specs/005-scenario) */
+  /** 専用ページ(src/scenarios/<slug>)。あれば詳細画面はこれを表示する */
   page?: () => Promise<{ default: ScenarioPageComponent }>;
 };
 

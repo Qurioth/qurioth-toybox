@@ -18,7 +18,7 @@ export const photoSrcSet = ({ key, width }: Photo): string =>
     (size) => `${photoUrl(key, size)} ${Math.min(size, width)}w`,
   ).join(", ");
 
-/** アルバムの表紙。`cover` の写真が無ければ先頭の写真(spec FR-003) */
+/** アルバムの表紙。`cover` の写真が無ければ先頭の写真 */
 export const albumCover = ({ cover, photos }: Album): Photo =>
   photos.find(({ key }) => key === cover) ?? photos[0];
 
@@ -39,7 +39,7 @@ export const pickAlbum = (
   slug: string,
 ): Album | undefined => albums[slug] ?? sortAlbums(albums)[0];
 
-/** 行の高さの目安(px)。表示幅の半分を超えないようにする(spec FR-005) */
+/** 行の高さの目安(px)。幅 375px の端末でも1行に2枚前後が並ぶよう、表示幅の半分までにする */
 export const rowTargetHeight = (width: number): number =>
   Math.min(PHOTO_ROW_HEIGHT, width / 2);
 
@@ -47,7 +47,8 @@ export const rowTargetHeight = (width: number): number =>
 export type PhotoRow = { photos: Photo[]; height: number };
 
 /**
- * 行の高さを揃えて並べる(specs/009-photograph/research.md R1)。写真を先頭から順に目安の高さで
+ * 行の高さを揃えて並べる。列の幅を揃える並べ方では、横長の写真が縦長の半分以下の面積になり
+ * 小さく見えたため、この形にした。写真を先頭から順に目安の高さで
  * 並べ、幅(写真の幅の合計 + 隙間)が表示幅に達したところで行を区切り、その行がちょうど表示幅に
  * 収まる高さに揃える。最後の行は目安の高さのまま。先頭から順に決まるため、後ろに写真を足しても
  * それまでの最後の行より前の行は変わらない。

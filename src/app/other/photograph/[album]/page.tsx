@@ -7,7 +7,7 @@ import PhotoGallery from "../PhotoGallery";
 
 type Params = { params: Promise<{ album: string }> };
 
-// アルバムはビルド時に決まるため、登録されていない URL は 404 にする(research R11)
+// アルバムはビルド時に決まるため、登録されていない URL は 404 にする
 export const dynamicParams = false;
 
 export const generateStaticParams = () =>

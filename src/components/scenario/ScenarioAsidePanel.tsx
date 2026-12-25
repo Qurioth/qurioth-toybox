@@ -6,8 +6,8 @@ import { type CSSProperties, type ReactNode, useState } from "react";
 import { cn } from "@/utils/class-utils";
 
 /**
- * 右の列の内容(フローチャートなど)を、xl 未満で右下のボタンから開くパネル
- * (contracts/detail-view.md 3 章)。目次のボタンがある幅(lg 未満)では、その上に並べる
+ * 右の列の内容(フローチャートなど)を、xl 未満で右下のボタンから開くパネル。
+ * 目次のボタンがある幅(lg 未満)では、その上に並べる
  */
 const ScenarioAsidePanel = ({
   label,

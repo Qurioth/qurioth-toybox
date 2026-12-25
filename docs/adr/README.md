@@ -4,15 +4,18 @@
 
 ## いつ書くか
 
-- 後から「なぜこうしたのか」を思い出せなくなりそうな判断をしたとき
-- 複数の選択肢の中から一つを選び、他を捨てた理由を残したいとき
-- 影響範囲が広い技術選定・アーキテクチャ変更を行うとき
+次のどちらかに当てはまるときだけ書く。
 
-typo修正や依存パッケージの更新など、影響の小さい変更には不要。
+- 後戻りにコストがかかる判断をしたとき(技術選定、データの持ち方、外部サービスの採用など)
+- 理由を知らないと、後から誤って「直して」しまいそうな判断をしたとき
+
+コードのコメントや対象ディレクトリの README で足りるものは、そちらに書く。typo修正や依存パッケージの
+更新など、影響の小さい変更には不要。
 
 ## 書き方
 
 1. `docs/adr/0001-record-architecture-decisions.md` をコピーしてテンプレートとして使う。
+   背景・決定・却下した案と理由に絞り、30行程度を目安にする。
 2. ファイル名は `NNNN-短い-タイトル.md`(4桁連番 + kebab-case)。
 3. ステータスは `Proposed` / `Accepted` / `Deprecated` / `Superseded by ADR-000X` のいずれか。
 4. 一度 `Accepted` になった ADR の本文は基本的に変更しない。判断が変わったら新しい ADR を書き、
@@ -30,13 +33,14 @@ typo修正や依存パッケージの更新など、影響の小さい変更に�
 | [0006](0006-migrate-eslint-to-biome.md) | ESLint (next lint) からBiomeに移行する | Accepted |
 | [0007](0007-enable-biome-recommended-lint.md) | Biomeのrecommendedプリセットを有効化する | Accepted |
 | [0008](0008-adopt-testing-trophy-and-vitest.md) | テスト戦略にテスティングトロフィー、テストランナーにVitestを採用する | Accepted |
-| [0009](0009-adopt-official-spec-kit-cli.md) | spec-kit公式CLIを導入し、手動再現していたSDD構成を置き換える | Accepted |
+| [0009](0009-adopt-official-spec-kit-cli.md) | spec-kit公式CLIを導入し、手動再現していたSDD構成を置き換える | Superseded by [ADR-0019](0019-drop-spec-kit.md) |
 | [0010](0010-adopt-mise-for-node-version.md) | Node.jsのバージョン管理にmiseを採用する | Accepted |
 | [0011](0011-enable-biome-formatter.md) | Biomeのフォーマッタを有効化する | Accepted |
 | [0012](0012-tidy-dependencies.md) | 依存関係を棚卸しし、未使用パッケージの削除と区分の是正を行う | Accepted |
-| [0013](0013-spec-per-screen.md) | specの単位を「機能ごと」から「画面ごと」に変更する | Accepted |
+| [0013](0013-spec-per-screen.md) | specの単位を「機能ごと」から「画面ごと」に変更する | Superseded by [ADR-0019](0019-drop-spec-kit.md) |
 | [0014](0014-establish-scenario-markdown-conventions.md) | シナリオMarkdownの記述規約を定め、src/data/scenario/README.md に集約する | Accepted |
 | [0015](0015-structure-scenario-markdown-for-display.md) | シナリオ本文はMarkdownを正とし、記述規約に沿って構造化して表示する | Superseded by [ADR-0016](0016-scenario-pages-with-mdx.md) |
 | [0016](0016-scenario-pages-with-mdx.md) | シナリオごとの専用ページをMDXで作り、共通の部品集で組み立てる | Accepted |
 | [0017](0017-store-photos-in-r2.md) | 写真を Cloudflare R2 に置き、手元のリストから圧縮して取り込む | Accepted |
 | [0018](0018-dependency-update-2026-12.md) | 2026年12月の依存更新で、上げなかったメジャー版と Corepack の入れ方を決める | Accepted |
+| [0019](0019-drop-spec-kit.md) | spec-kit と画面ごとの spec を廃止する | Accepted |

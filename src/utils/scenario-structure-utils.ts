@@ -2,7 +2,7 @@
  * シナリオ本文 Markdown を記述規約(src/data/scenario/README.md)の見出しに沿って区画に分け、
  * 専用ページの下書き生成(scenario-draft-utils.ts)と表記の強調に使う構造を組み立てる。
  * 下書き生成スクリプトから Node で直接実行されるため、相対 import は `.ts` 付きで書き、
- * `@/` のエイリアスは使わない(specs/005-scenario/research.md R10)。
+ * `@/` のエイリアスは使わない(ADR-0016)。
  */
 
 import type { StatEntry } from "../types/scenario-npc.ts";
@@ -324,7 +324,7 @@ export type StrongNotation =
   | { kind: "sanity-loss"; success?: string; failure?: string; fixed?: string }
   | { kind: "plain" };
 
-/** 太字の中身を規約の書式に照らして分類する(research.md R3) */
+/** 太字の中身を規約の書式に照らして分類する */
 export const classifyStrong = (text: string): StrongNotation => {
   const trimmed = text.trim();
   if (/^〈[^〉]+〉/.test(trimmed)) return { kind: "check" };

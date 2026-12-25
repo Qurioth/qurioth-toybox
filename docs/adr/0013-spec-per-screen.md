@@ -2,7 +2,7 @@
 
 ## ステータス
 
-Accepted
+Superseded by [ADR-0019](0019-drop-spec-kit.md)
 
 ## 日付
 
@@ -46,7 +46,7 @@ Accepted
 - 詳細ページやサンプルページ(`trpg/scenario/[id]`、`trpg/charaeno-chart/sample-character`)は
   独立したディレクトリを作らず、親にあたる画面の spec に含める。
 - 以後に追加する画面は、その画面を作るときに spec を作る(先回りして枠だけ作らない)。
-- 小さな変更にSDDフローを課さない方針([constitution.md](../../.specify/memory/constitution.md)
+- 小さな変更にSDDフローを課さない方針(`.specify/memory/constitution.md`
   原則5)は変更しない。既存画面のtypo修正やスタイル微調整で `spec.md` の更新を強制するもの
   ではない。
 

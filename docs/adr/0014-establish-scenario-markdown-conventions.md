@@ -34,7 +34,7 @@ Accepted
 - **ADR**: [docs/adr/README.md](README.md) が「一度 `Accepted` になったADRの本文は基本的に
   変更しない」と定めている。書式はシナリオを書くたびに追記・調整される生きた規約なので、
   改訂のたびにADRを発行することになり運用が合わない。
-- **spec**: [specs/005-scenario/spec.md](../../specs/005-scenario/spec.md) は絞り込みや本文表示
+- **spec**: `specs/005-scenario/spec.md` は絞り込みや本文表示
   といった画面の振る舞いを記述するもので、本文の書き方は画面仕様ではない。
   [ADR-0013](0013-spec-per-screen.md) の「1ディレクトリ=1画面」の単位も崩れる。
 - **CLAUDE.md**: 規約本体は200行を超える分量があり、作業ガイドの一節に収めるには大きい。
@@ -43,7 +43,7 @@ Accepted
 
 - シナリオ本文の記述規約を **`src/data/scenario/README.md`** に集約する。対象ディレクトリの
   直下に置くことで、GitHubで `src/data/scenario/` を開いたときに自動で表示される。
-  [docs/adr/README.md](README.md) と [specs/README.md](../../specs/README.md) が既に
+  [docs/adr/README.md](README.md) と `specs/README.md` が既に
   「そのディレクトリの運用ルールをREADMEに書く」形を取っており、それに揃える。
 - 新規シナリオ用の雛形を **`src/data/scenario/template.md`** として分離する。README は読む
   ための文書、template はコピーするためのファイルという役割分担にする。役割を表さなく

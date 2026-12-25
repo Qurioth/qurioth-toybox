@@ -31,7 +31,7 @@ const mitsuki: ScenarioNpc = {
 };
 
 describe("toCcfoliaKoma", () => {
-  it("CCFOLIA の Clipboard API の形式でコマを作る(contracts/ccfolia-koma.md)", () => {
+  it("CCFOLIA の Clipboard API の形式でコマを作る", () => {
     expect(toCcfoliaKoma(mitsuki)).toEqual({
       kind: "character",
       data: {

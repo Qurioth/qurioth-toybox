@@ -4,7 +4,7 @@
  *   pnpm scenario:draft <シナリオID>
  *
  * 変換は src/utils/scenario-draft-utils.ts が行う。このスクリプトはファイルの読み書きと、
- * scenario-list.ts に足す行の表示だけを行う(specs/005-scenario/research.md R10)。
+ * scenario-list.ts に足す行の表示だけを行う。
  * Node.js 24 の型の除去でそのまま実行するため、相対 import は `.ts` 付きで書く。
  */
 

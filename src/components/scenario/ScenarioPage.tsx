@@ -66,7 +66,7 @@ const toThemeStyle = (theme: ScenarioTheme = {}) => {
 };
 
 /**
- * シナリオの専用ページの外枠(specs/005-scenario/contracts/mdx-page.md 1 章)。
+ * シナリオの専用ページの外枠(使い方は src/scenarios/README.md 2 章)。
  * 配色の CSS 変数と登録情報を部品へ届け、本文の要素に data-scenario-body を付ける
  */
 const ScenarioPage = ({

@@ -13,7 +13,7 @@ Superseded by [ADR-0016](0016-scenario-pages-with-mdx.md)
 シナリオ詳細画面(`/trpg/scenario/<シナリオID>`)は、本文 Markdown を `react-markdown` で
 1 本の長い文書として整形表示していた。12 本で約 8,400 行あり、長いものは 1 本で 1,800 行を
 超える。この表示方法には 2 つの問題があった
-([specs/005-scenario/spec.md](../../specs/005-scenario/spec.md))。
+(`specs/005-scenario/spec.md`)。
 
 - GM がセッション中に目的の場面・NPC・判定へすぐ辿り着けない。
 - NPC の能力値・技能・セリフ例をまとまりとして見せられない。判定や正気度喪失を示す手段も、
@@ -68,7 +68,7 @@ Superseded by [ADR-0016](0016-scenario-pages-with-mdx.md)
   これまでは見た目に出なかったが、構造化表示では「ED の見た目にならない」「強調されない」
   という形で表に出る。規約は [src/data/scenario/README.md](../../src/data/scenario/README.md)
   を正とし、構造化表示が前提とする条件は
-  [specs/005-scenario/contracts/structured-markdown.md](../../specs/005-scenario/contracts/structured-markdown.md)
+  `specs/005-scenario/contracts/structured-markdown.md`
   にまとめた。
 - 移行が終わるまでは、2 つの表示形式が共存する。他システムのシナリオがあるため、移行完了後も
   従来の整形表示は残る。
