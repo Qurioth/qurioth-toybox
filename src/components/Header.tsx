@@ -14,12 +14,39 @@ const navigation = [
   { name: "OTHER", href: "/other" },
 ];
 
-const Header = () => {
-  const { isDarkMode, toggleDarkMode } = useDarkMode();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+// isDarkMode はハイドレーション後まで確定しないため、テーマごとの出し分けは
+// 両方を描画して CSS で切り替える(state で選ぶと一瞬ライト用が見える)。
+const Logo = () => (
+  <>
+    <Image
+      src="/favicon-light.png"
+      alt=""
+      width={28}
+      height={28}
+      className="h-7 w-7 shrink-0 dark:hidden"
+      priority
+    />
+    <Image
+      src="/favicon-dark.png"
+      alt=""
+      width={28}
+      height={28}
+      className="hidden h-7 w-7 shrink-0 dark:block"
+      priority
+    />
+  </>
+);
 
-  const themeIcon = isDarkMode ? <Sun size={20} /> : <Moon size={20} />;
-  const logoSrc = isDarkMode ? "/favicon-dark.png" : "/favicon-light.png";
+const ThemeIcon = () => (
+  <>
+    <Moon size={20} className="dark:hidden" />
+    <Sun size={20} className="hidden dark:block" />
+  </>
+);
+
+const Header = () => {
+  const { toggleDarkMode } = useDarkMode();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-zinc-100/90 backdrop-blur dark:bg-slate-900/90">
@@ -30,14 +57,7 @@ const Header = () => {
         <div className="flex min-w-0 lg:flex-1">
           <h1 className="min-w-0 text-base font-bold leading-6 text-gray-900 dark:text-white lg:text-xl">
             <Link href="/" className="flex min-w-0 items-center gap-2">
-              <Image
-                src={logoSrc}
-                alt=""
-                width={28}
-                height={28}
-                className="h-7 w-7 shrink-0"
-                priority
-              />
+              <Logo />
               <span className="block truncate">{siteTitle}</span>
             </Link>
           </h1>
@@ -72,7 +92,7 @@ const Header = () => {
             className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-200"
             aria-label="Toggle dark mode"
           >
-            {themeIcon}
+            <ThemeIcon />
           </button>
         </div>
       </nav>
@@ -89,14 +109,7 @@ const Header = () => {
               onClick={() => setMobileMenuOpen(false)}
               className="-m-1.5 flex min-w-0 items-center gap-2 p-1.5 text-lg font-bold leading-6 text-gray-900 dark:text-white"
             >
-              <Image
-                src={logoSrc}
-                alt=""
-                width={28}
-                height={28}
-                className="h-7 w-7 shrink-0"
-                priority
-              />
+              <Logo />
               <span className="block truncate">{siteTitle}</span>
             </Link>
             <div className="flex shrink-0 items-center gap-2">
@@ -106,7 +119,7 @@ const Header = () => {
                 className="inline-flex h-10 w-10 items-center justify-center rounded-full text-gray-700 hover:bg-gray-300 dark:text-gray-200 dark:hover:bg-gray-600"
                 aria-label="Toggle dark mode"
               >
-                {themeIcon}
+                <ThemeIcon />
               </button>
               <button
                 type="button"
