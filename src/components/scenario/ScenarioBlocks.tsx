@@ -16,6 +16,9 @@ export const ReadAloud = ({ children }: { children?: ReactNode }) => (
   </aside>
 );
 
+// 以下のカードは、not-prose を外枠に付けると中身の見出しや箇条書きの書式まで消えるため、
+// カードの見出しにだけ付ける
+
 /** エンディング。番号と名称を分けた見出しにする */
 export const Ending = ({
   number,
@@ -26,12 +29,12 @@ export const Ending = ({
   name: string;
   children?: ReactNode;
 }) => (
-  <section className="not-prose my-4 flex flex-col gap-3 rounded-lg border border-[--scenario-border] bg-[--scenario-surface] p-4 shadow-sm dark:border-[--scenario-border-dark] dark:bg-[--scenario-surface-dark]">
+  <section className="my-4 flex flex-col gap-3 rounded-lg border border-[--scenario-border] bg-[--scenario-surface] p-4 shadow-sm dark:border-[--scenario-border-dark] dark:bg-[--scenario-surface-dark]">
     <h3
       id={toId(`ED${number} ${name}`)}
       data-toc
       data-toc-label={`ED${number} ${name}`}
-      className="flex scroll-mt-24 flex-wrap items-baseline gap-2"
+      className="not-prose flex scroll-mt-24 flex-wrap items-baseline gap-2"
     >
       <span className="rounded bg-[--scenario-accent] px-2 py-0.5 text-sm font-bold text-white dark:bg-[--scenario-accent-dark] dark:text-slate-900">
         ED{number}
@@ -52,11 +55,11 @@ export const Reward = ({
   title?: string;
   children?: ReactNode;
 }) => (
-  <section className="not-prose my-4 flex flex-col gap-3 rounded-lg border border-dashed border-zinc-400 p-4 dark:border-slate-500">
+  <section className="my-4 flex flex-col gap-3 rounded-lg border border-dashed border-zinc-400 p-4 dark:border-slate-500">
     <h3
       id={toId(title)}
       data-toc
-      className="scroll-mt-24 text-xl font-bold text-zinc-950 dark:text-white"
+      className="not-prose scroll-mt-24 text-xl font-bold text-zinc-950 dark:text-white"
     >
       {title}
     </h3>
@@ -77,11 +80,11 @@ export const Tome = ({
 }) => (
   <article
     aria-label={name}
-    className="not-prose my-4 flex flex-col gap-3 rounded-lg border-2 border-amber-700/40 bg-amber-50/60 p-4 dark:border-amber-400/40 dark:bg-amber-950/20"
+    className="my-4 flex flex-col gap-3 rounded-lg border-2 border-amber-700/40 bg-amber-50/60 p-4 dark:border-amber-400/40 dark:bg-amber-950/20"
   >
     <h3
       id={toId(`『${name}』`)}
-      className="flex scroll-mt-24 items-center gap-2 text-xl font-bold text-zinc-950 dark:text-white"
+      className="not-prose flex scroll-mt-24 items-center gap-2 text-xl font-bold text-zinc-950 dark:text-white"
     >
       <BookMarked
         className="size-5 shrink-0 text-amber-800 dark:text-amber-300"
