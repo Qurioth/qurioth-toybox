@@ -5,7 +5,6 @@ import {
   CHARACTER_SHEET_FETCH_FAILED,
   CHARACTER_SHEET_UNEXPECTED_FORMAT,
   CHARACTER_SHEET_URL_INVALID,
-  IACHARA_FILE_NOT_SELECTED,
   IACHARA_TEXT_UNEXPECTED_FORMAT,
 } from "@/constants/message";
 import { DarkModeProvider } from "@/contexts/dark-mode-context";
@@ -68,8 +67,8 @@ const renderPage = () =>
 
 const submitUrl = async (url = SHEET_URL_7TH) => {
   const user = userEvent.setup();
-  await user.type(screen.getByLabelText("Character Sheet URL"), url);
-  await user.click(screen.getByRole("button", { name: "Submit" }));
+  await user.type(screen.getByLabelText("キャラクターシートの URL"), url);
+  await user.click(screen.getByRole("button", { name: "読み込む" }));
 };
 
 const stubFetch = (summary: unknown) => {
@@ -234,6 +233,25 @@ describe("CharaenoChartPage", () => {
     });
   });
 
+  it("カードを出したまま、続けて別の URL を読み込める", async () => {
+    stubFetch(valid7thSummary);
+    renderPage();
+    await submitUrl(SHEET_URL_7TH);
+    await screen.findAllByText("テスト太郎");
+
+    // 入力欄に入ると前の URL が選択され、そのまま打つと置き換わる
+    stubFetch(valid6thSummary);
+    const user = userEvent.setup();
+    const input = screen.getByLabelText("キャラクターシートの URL");
+    input.blur();
+    input.focus();
+    await user.paste(SHEET_URL_6TH);
+    await user.click(screen.getByRole("button", { name: "読み込む" }));
+
+    expect(await screen.findAllByText("六版太郎")).not.toHaveLength(0);
+    expect(input).toHaveValue(SHEET_URL_6TH);
+  });
+
   it("失敗のあとに成功すればエラー表示が消える", async () => {
     const fetchMock = vi
       .fn()
@@ -254,7 +272,7 @@ describe("CharaenoChartPage", () => {
 
     await userEvent
       .setup()
-      .click(screen.getByRole("button", { name: "Submit" }));
+      .click(screen.getByRole("button", { name: "読み込む" }));
 
     await waitFor(() => {
       expect(screen.queryByRole("alert")).not.toBeInTheDocument();
@@ -293,37 +311,43 @@ MP          13      13       0       0
 `;
 
     const switchToFile = () =>
-      userEvent.setup().click(screen.getByRole("button", { name: "File" }));
+      userEvent
+        .setup()
+        .click(screen.getByRole("button", { name: "いあきゃらのファイル" }));
 
     const uploadText = async (text: string) => {
       const file = new File([text], "character.txt", { type: "text/plain" });
       await userEvent
         .setup()
-        .upload(screen.getByLabelText("Iachara Text File (7th)"), file);
+        .upload(screen.getByLabelText("いあきゃらのテキストファイル"), file);
     };
 
     it("最初はURLの入力欄だけを出し、切り替えるとファイルの選択欄に入れ替わる", async () => {
       renderPage();
 
-      expect(screen.getByLabelText("Character Sheet URL")).toBeInTheDocument();
       expect(
-        screen.queryByLabelText("Iachara Text File (7th)"),
+        screen.getByLabelText("キャラクターシートの URL"),
+      ).toBeInTheDocument();
+      expect(
+        screen.queryByLabelText("いあきゃらのテキストファイル"),
       ).not.toBeInTheDocument();
 
       await switchToFile();
 
       expect(
-        screen.getByLabelText("Iachara Text File (7th)"),
+        screen.getByLabelText("いあきゃらのテキストファイル"),
       ).toBeInTheDocument();
       expect(
-        screen.queryByLabelText("Character Sheet URL"),
+        screen.queryByLabelText("キャラクターシートの URL"),
       ).not.toBeInTheDocument();
 
       await userEvent
         .setup()
-        .click(screen.getByRole("button", { name: "URL" }));
+        .click(screen.getByRole("button", { name: "Charaeno の URL" }));
 
-      expect(screen.getByLabelText("Character Sheet URL")).toBeInTheDocument();
+      expect(
+        screen.getByLabelText("キャラクターシートの URL"),
+      ).toBeInTheDocument();
     });
 
     it("ファイルを選ぶと、URLを入力せずにカードを表示する", async () => {
@@ -341,18 +365,6 @@ MP          13      13       0       0
       expect(fetchMock).not.toHaveBeenCalled();
     });
 
-    it("ファイルを選ばずに Submit するとファイルを選ぶよう促す", async () => {
-      renderPage();
-      await switchToFile();
-      await userEvent
-        .setup()
-        .click(screen.getByRole("button", { name: "Submit" }));
-
-      expect(await screen.findByRole("alert")).toHaveTextContent(
-        IACHARA_FILE_NOT_SELECTED,
-      );
-    });
-
     it("切り替えても表示中のカードは残る", async () => {
       renderPage();
       await switchToFile();
@@ -361,7 +373,7 @@ MP          13      13       0       0
 
       await userEvent
         .setup()
-        .click(screen.getByRole("button", { name: "URL" }));
+        .click(screen.getByRole("button", { name: "Charaeno の URL" }));
 
       expect(screen.getAllByText("文字太郎")).not.toHaveLength(0);
     });
@@ -383,8 +395,16 @@ MP          13      13       0       0
 });
 
 describe("配信画面に載せるときのカスタム CSS", () => {
-  it("説明とサンプルへのリンクだけが隠れ、入力欄は残る", () => {
-    // 利用中の CSS は body からの入れ子で指定しているため、実際と同じく body の直下に描画する
+  // 配信側の CSS がクラス名と入れ子で指定しているので、変えると配信の表示が崩れる
+  const NEW_CSS = "header, footer, .tool-intro, .chart-extra";
+  const OLD_CSS =
+    "body > div > footer, body > div > main > div > div > div > .flex";
+
+  const isHidden = (element: Element, css: string) =>
+    element.closest(css) !== null;
+
+  // CSS は body からの入れ子で指定されるため、実際と同じく body の直下に描画する
+  const renderInBody = () =>
     render(
       <DarkModeProvider>
         <CharaenoChartPage />
@@ -392,14 +412,32 @@ describe("配信画面に載せるときのカスタム CSS", () => {
       { container: document.body },
     );
 
-    const hidden = [
-      ...document.querySelectorAll(
-        "body > div > main > div > div > div > .flex",
-      ),
-    ];
-    expect(hidden).toHaveLength(2);
-    expect(hidden[0]).toHaveClass("tool-intro");
-    expect(hidden[1]).toHaveTextContent("Sample Characters");
-    expect(document.querySelector("body > div > footer")).toBeInTheDocument();
-  });
+  it.each([
+    ["今の CSS", NEW_CSS],
+    ["以前の CSS", OLD_CSS],
+  ])(
+    "%sで、読み込む前は読み込む欄だけ、読み込んだ後はカードだけが残る",
+    async (_, css) => {
+      stubFetch(valid7thSummary);
+      renderInBody();
+
+      expect(
+        isHidden(screen.getByLabelText("キャラクターシートの URL"), css),
+      ).toBe(false);
+      expect(isHidden(screen.getByText("サンプルで見てみる"), css)).toBe(true);
+
+      await submitUrl();
+
+      const card = (await screen.findByText("HP")).closest(
+        "section",
+      ) as Element;
+      expect(isHidden(card, css)).toBe(false);
+      for (const element of [
+        screen.getByLabelText("キャラクターシートの URL"),
+        screen.getByText("CoC Character Chart Card"),
+      ]) {
+        expect(isHidden(element, css)).toBe(true);
+      }
+    },
+  );
 });
