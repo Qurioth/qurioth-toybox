@@ -11,7 +11,8 @@ const emptyText = "未設定";
 
 const hasText = (value?: string) => Boolean(value && value.trim().length > 0);
 
-const displayText = (value?: string) => (hasText(value) ? value : emptyText);
+const displayText = (value?: string) =>
+  value && hasText(value) ? value : emptyText;
 
 const displayCharacters = (characters?: ReplayCharacter[]) => {
   if (!characters || characters.length === 0) {
@@ -62,7 +63,12 @@ const ReplayCard = ({ replay }: { replay: ReplayVideo }) => {
   return (
     <article className="w-full max-w-lg overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800">
       {shouldShowProtectedContent ? (
-        <YouTubeEmbed videoId={replay.videoId} playlistId={replay.playlistId} />
+        <YouTubeEmbed
+          title={displayText(replay.scenarioName)}
+          videoId={replay.videoId}
+          playlistId={replay.playlistId}
+          thumbnailId={replay.videoId ?? replay.thumbnailVideoId}
+        />
       ) : (
         <div className="flex aspect-video w-full flex-col justify-center gap-4 bg-zinc-100 p-6 text-zinc-800 dark:bg-slate-900 dark:text-zinc-100">
           <div>

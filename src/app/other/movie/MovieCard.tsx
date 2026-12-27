@@ -4,7 +4,7 @@ import type { MovieVideo } from "@/data/youtube/movie/movie-videos";
 const hasText = (value?: string): value is string =>
   Boolean(value && value.trim().length > 0);
 
-/** 動画1本分のプレーヤーとタイトル・撮影情報。未登録の項目は欄ごと出さない */
+/** 動画1本分のサムネイル(押すと再生)とタイトル・撮影情報。未登録の項目は欄ごと出さない */
 const MovieCard = ({ movie }: { movie: MovieVideo }) => {
   const details = [
     { label: "撮影場所", value: movie.location },
@@ -16,7 +16,11 @@ const MovieCard = ({ movie }: { movie: MovieVideo }) => {
 
   return (
     <article className="w-full max-w-lg overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800">
-      <YouTubeEmbed videoId={movie.videoId} />
+      <YouTubeEmbed
+        title={movie.title}
+        videoId={movie.videoId}
+        thumbnailId={movie.videoId}
+      />
 
       <div className="flex flex-col gap-4 p-4 text-sm text-zinc-800 dark:text-zinc-100">
         <h2 className="break-words text-lg font-bold">{movie.title}</h2>

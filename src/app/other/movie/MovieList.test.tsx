@@ -18,17 +18,18 @@ const articleTitles = () =>
     );
 
 describe("MovieList の一覧", () => {
-  it("動画ごとにタイトルと遅延読み込みのプレーヤーを表示する", () => {
+  it("動画ごとにタイトルと、再生ボタンになったサムネイルを表示する", () => {
     render(<MovieList movies={[movies[0]]} />);
 
     const article = screen.getByRole("article");
     expect(
       within(article).getByRole("heading", { level: 2, name: "古い動画" }),
     ).toBeInTheDocument();
-
-    const iframe = article.querySelector("iframe");
-    expect(iframe).toHaveAttribute("src", "https://www.youtube.com/embed/old");
-    expect(iframe).toHaveAttribute("loading", "lazy");
+    expect(
+      within(article)
+        .getByRole("button", { name: "古い動画を再生" })
+        .querySelector("img"),
+    ).toHaveAttribute("src", "https://i.ytimg.com/vi/old/hqdefault.jpg");
   });
 
   it("撮影日の新しい順に並び、撮影日の無いものは末尾に来る", () => {

@@ -12,7 +12,7 @@ type ReplayMedia =
   | {
       videoId?: never;
       playlistId: string;
-      /** 再生リストの中の、サムネイルに使う動画のID。無いと TRPG の入口の最新3件に出ない */
+      /** 再生リストの中の、サムネイルに使う動画のID。無いと一覧では無地になり、TRPG の入口の最新3件には出ない */
       thumbnailVideoId?: string;
     };
 
@@ -68,6 +68,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLZ95GOu1N9GY",
+    thumbnailVideoId: "G4PBG2a1hsc",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "星に願いを☆",
     characters: [
@@ -80,6 +81,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLccFsVQis_8U",
+    thumbnailVideoId: "zMk0-Vwkx8s",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "黄金の航路",
     characters: [
@@ -240,6 +242,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLIq5hEr_wjTCh70M8hzkNY8ubOQpwN7rm",
+    thumbnailVideoId: "N6SuBhl45fc",
     trpgSystemName: "マルチジャンル・ホラーRPG インセイン",
     scenarioName: "五月病",
     characters: [
@@ -354,6 +357,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbY_wZ7UUjzqUiI4sGEdtvZq",
+    thumbnailVideoId: "xjFX7PaMKUY",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "夕日色の輪廻",
     characters: [
@@ -443,6 +447,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbblkE_RCGPMquFj5TCaAvJf",
+    thumbnailVideoId: "kwfRhW4ewaU",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "いのちのこたえ",
     characters: [
@@ -455,6 +460,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbZXAMf_d46NLNALmdjVFJKy",
+    thumbnailVideoId: "MqqIeWJaqqg",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "夜想曲",
     characters: [
@@ -468,6 +474,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbY4I1AP9aPBPV0M_ltEdbmP",
+    thumbnailVideoId: "x7qWBcZ5qYM",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "復讐するは我にあり",
     characters: [
@@ -480,6 +487,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbau88bhbmXLmX48K8ZzqjdE",
+    thumbnailVideoId: "9K5u2PqqI1Y",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "前髪なき女神の微笑み",
     characters: [
@@ -491,6 +499,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbanduBt3t3tnUOcYT5qo45i",
+    thumbnailVideoId: "tDt0uJnUR2Q",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "星の海を超えて",
     characters: [
@@ -504,6 +513,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbYDhfynhHKJry88qdQR91Jm",
+    thumbnailVideoId: "Sl3gzBfU-iM",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "咲くは何れか",
     characters: [{ characterName: "葉室 アマナ", playerName: "Qurioth" }],
@@ -512,6 +522,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbZTXh9b1YWKtQjp86b7wNxW",
+    thumbnailVideoId: "5RqIy1TlfTg",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "混血の子ら",
     characters: [
@@ -531,6 +542,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbb2_ttt8_eBr-p3mrJuqsvq",
+    thumbnailVideoId: "iNv6N6FqfcE",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "星の海を超えて",
     characters: [
@@ -543,6 +555,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbaamHbdv3kqaP2qReAsW2My",
+    thumbnailVideoId: "Acaifuyk_s0",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "悪霊の家",
     characters: [
@@ -556,6 +569,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbaIN5XQPNnPzjgEQRp0-D8U",
+    thumbnailVideoId: "E7hfjuFmX5E",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "暴の断章",
     characters: [
@@ -568,6 +582,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbbSRE8F_BPZYIhq62yRNpBy",
+    thumbnailVideoId: "y7dypuHxiQ8",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "M'OTHER",
     characters: [
@@ -581,6 +596,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbZO6q4_TAdr4g8gFPT4W9cj",
+    thumbnailVideoId: "_FvnNdsY22c",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "Hi-Standard",
     characters: [
@@ -594,6 +610,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbZvK2TAgGtI3EWXz7Jsk3wb",
+    thumbnailVideoId: "V6Vhwwm5ibU",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "きさらぎ駅",
     characters: [
@@ -605,6 +622,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbZUMUrG5OAZHQCUy0dgHkkT",
+    thumbnailVideoId: "ezNq4RbpPvc",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "パラサイト",
     characters: [
@@ -617,6 +635,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbb8DMNbcOUUheYjRha396G3",
+    thumbnailVideoId: "6_-j2o3o8Iw",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "No Title",
     characters: [
@@ -629,6 +648,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbYCEX98sCENF6_PpfFxyqNb",
+    thumbnailVideoId: "EA58Cdl1OlI",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "ガシャン！",
     characters: [
@@ -665,6 +685,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbbZlqZjBZPvx7j2g13I8HnV",
+    thumbnailVideoId: "EEAKaZGe0aw",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "影の羽",
     characters: [
@@ -676,6 +697,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbYk8dvrddAT_M1Ucyl0iQBD",
+    thumbnailVideoId: "UF9XN5_sTo4",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "夜病院",
     characters: [
@@ -696,6 +718,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbZDJJW6lJ1vbtuj1oLuuINz",
+    thumbnailVideoId: "4b_Z7VKOJ68",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "狂気山脈 ～邪神の山嶺～",
     characters: [
@@ -709,6 +732,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbYdQBkD7Ule1Keg1vxAHHVs",
+    thumbnailVideoId: "4I_xYiWPWE4",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "世界を視た男",
     characters: [
@@ -729,6 +753,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbb2Cdoduzc1Gcz9wW5ZgbMp",
+    thumbnailVideoId: "2dTUerGEu7c",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "沼男は誰だ？",
     characters: [
@@ -743,6 +768,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbZH_Ym-N3ezCfLRpvw3wUw2",
+    thumbnailVideoId: "sktQ6gApgNU",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "迷宮より叫ぶもの",
     characters: [
@@ -761,6 +787,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbZv7pzX-KDh6dPPXEMbEWEz",
+    thumbnailVideoId: "RyYr9GDQTac",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "杉山屋敷怪異譚",
     characters: [
@@ -773,6 +800,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLJ7YHi3dfHOA",
+    thumbnailVideoId: "x5HZ9H4YgYk",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "AI's",
     characters: [
@@ -785,6 +813,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbYo_7nqSlpPc39rR4AjOkEh",
+    thumbnailVideoId: "5xfy4pnYt3s",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "杉山屋敷怪異譚",
     characters: [
@@ -797,6 +826,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbbbLBkAFsb-w0L3rN7J6dMF",
+    thumbnailVideoId: "o6yK_QiOieM",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "ショクザイ",
     characters: [
@@ -809,6 +839,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbb0_cJWIiprCarc2X06rXMY",
+    thumbnailVideoId: "28xdeBlHX3I",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "杉山屋敷怪異譚",
     characters: [
@@ -820,6 +851,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbYEzkBaT0Qik5Ly1KaoX0bV",
+    thumbnailVideoId: "glYSwpdg_Zo",
     trpgSystemName: "ふしぎもののけRPG ゆうやけこやけ",
     scenarioName: "花火をしよう！",
     characters: [
@@ -832,6 +864,7 @@ export const replayVideos: ReplayVideo[] = [
   },
   {
     playlistId: "PLrdFEBvtujbYQDedwpvj_ZHjUL2PuaiMy",
+    thumbnailVideoId: "UhseYlz-mkg",
     trpgSystemName: "ふしぎもののけRPG ゆうやけこやけ",
     scenarioName: "おつかいゆうれい",
     characters: [
