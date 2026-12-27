@@ -22,6 +22,10 @@ const config: Config = {
           "blur-25": "blur(25px)",
         },
       },
+      fontFamily: {
+        // シナリオの表紙の題名。端末に入っている明朝体を使う
+        mincho: ["Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "serif"],
+      },
       animation: {
         "fade-in-down": "fade-in-down 0.5s ease-out",
         "fade-in": "fade-in 0.5s ease-out",

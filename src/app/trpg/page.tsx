@@ -1,6 +1,7 @@
 "use client";
 
 import Template from "@/components/Template";
+import { TRPG_HISTORY_URL } from "@/constants/trpg";
 import {
   ArrowRight,
   ChartNoAxesCombined,
@@ -55,7 +56,7 @@ const libraryCards = [
   },
   {
     title: "TRPG History",
-    href: "https://app.notion.com/p/Qurioth-s-TRPG-History-3a9a54b719f280ebb69de6b048905c4f",
+    href: TRPG_HISTORY_URL,
     description:
       "これまでに遊んだ・回したセッションの記録を Notion にまとめています。",
     meta: "Notion(外部サイト)",

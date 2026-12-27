@@ -23,6 +23,9 @@ importers:
       '@next/mdx':
         specifier: ^16.5.3
         version: 16.5.3(@mdx-js/loader@3.1.1(supports-color@7.2.0))(@mdx-js/react@3.1.1(@types/react@19.3.3)(react@19.3.1))
+      '@paper-design/shaders-react':
+        specifier: 0.0.84
+        version: 0.0.84(@types/react@19.3.3)(react@19.3.1)
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -661,6 +664,18 @@ packages:
 
   '@oxc-project/types@0.163.0':
     resolution: {integrity: sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w==}
+
+  '@paper-design/shaders-react@0.0.84':
+    resolution: {integrity: sha512-Lq7OsitcVnDpZAFzZN3SPWYI9vfuQFsj9o7vmHPWDOLOmiwTFYyGOx7+yngc9+M2zjohn5nNME/SVdbXLIxVrw==}
+    peerDependencies:
+      '@types/react': ^18 || ^19
+      react: ^18 || ^19
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
+  '@paper-design/shaders@0.0.84':
+    resolution: {integrity: sha512-Ujcxv+nMB6Mvp7Ew3fRWU/QtEXSxR4KOZTKrgMkVV7Q66EEuDlhpFasbMcmIs9Qd2mzfnIGDxpYCTS0Q1gdQxA==}
 
   '@popperjs/core@2.11.8':
     resolution: {integrity: sha512-P1st0aksCrn9sGZhp8GMYwBnQsbvAWsZAX44oXNNvLHGqAOcoVxmjZiohstwQ7SqKnbR47akdNi+uleWD8+g6A==}
@@ -3083,6 +3098,15 @@ snapshots:
       fastq: 1.20.3
 
   '@oxc-project/types@0.163.0': {}
+
+  '@paper-design/shaders-react@0.0.84(@types/react@19.3.3)(react@19.3.1)':
+    dependencies:
+      '@paper-design/shaders': 0.0.84
+      react: 19.3.1
+    optionalDependencies:
+      '@types/react': 19.3.3
+
+  '@paper-design/shaders@0.0.84': {}
 
   '@popperjs/core@2.11.8': {}
 
