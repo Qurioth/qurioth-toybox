@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import LegacyScenarioBody from "./LegacyScenarioBody";
 
 describe("LegacyScenarioBody", () => {
-  it("見出しや表を整形して表示する", () => {
+  it("見出しや表を整形して表示し、題名は冒頭に任せて出さない", () => {
     render(
       <LegacyScenarioBody
         markdown={
@@ -12,9 +12,7 @@ describe("LegacyScenarioBody", () => {
       />,
     );
 
-    expect(
-      screen.getByRole("heading", { level: 1, name: "タイトル" }),
-    ).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { level: 1 })).not.toBeInTheDocument();
     expect(
       screen.getByRole("heading", { level: 2, name: "章" }),
     ).toBeInTheDocument();

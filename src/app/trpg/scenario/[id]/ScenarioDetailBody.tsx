@@ -1,6 +1,7 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { Scenario, ScenarioInfo } from "@/data/scenario/scenario-list";
+import ScenarioHero from "@/components/scenario/ScenarioHero";
 import LegacyScenarioBody from "./LegacyScenarioBody";
 
 const copyright = `
@@ -25,7 +26,13 @@ const toScenarioInfo = ({
  * 詳細画面の本文。専用ページがあればそれを、なければ従来の整形表示を出し、
  * どちらにも権利表記を付ける
  */
-const ScenarioDetailBody = async ({ scenario }: { scenario?: Scenario }) => {
+const ScenarioDetailBody = async ({
+  id,
+  scenario,
+}: {
+  id: string;
+  scenario?: Scenario;
+}) => {
   const copyrightNotice = isCthulhuScenario(scenario?.system) && (
     <ReactMarkdown remarkPlugins={[remarkGfm]}>{copyright}</ReactMarkdown>
   );
@@ -33,7 +40,8 @@ const ScenarioDetailBody = async ({ scenario }: { scenario?: Scenario }) => {
   if (scenario?.page) {
     const { default: Page } = await scenario.page();
     return (
-      <div className="flex w-full flex-col gap-10">
+      <div className="flex w-full flex-col gap-6">
+        <ScenarioHero id={id} scenario={toScenarioInfo(scenario)} />
         <Page scenario={toScenarioInfo(scenario)} />
         <div className="prose dark:prose-dark max-w-none">
           {copyrightNotice}
@@ -43,9 +51,12 @@ const ScenarioDetailBody = async ({ scenario }: { scenario?: Scenario }) => {
   }
 
   return (
-    <div className="prose dark:prose-dark w-full flex flex-col justify-center">
-      <LegacyScenarioBody markdown={scenario?.markdown} />
-      {copyrightNotice}
+    <div className="flex w-full flex-col items-center gap-6">
+      {scenario && <ScenarioHero id={id} scenario={toScenarioInfo(scenario)} />}
+      <div className="prose dark:prose-dark w-full flex flex-col justify-center">
+        <LegacyScenarioBody markdown={scenario?.markdown} />
+        {copyrightNotice}
+      </div>
     </div>
   );
 };

@@ -28,7 +28,7 @@ export default async function ScenarioDetailPage(
 
   return (
     <Template>
-      <ScenarioDetailBody scenario={scenario} />
+      <ScenarioDetailBody id={resolvedParams.id} scenario={scenario} />
     </Template>
   );
 }

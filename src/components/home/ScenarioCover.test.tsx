@@ -1,10 +1,10 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { supportsWebGl2 } from "@/utils/webgl-utils";
 import ScenarioCover from "./ScenarioCover";
 import {
-  COVER_PATTERNS,
   DEFAULT_COVER_PATTERN,
+  getCoverPattern,
 } from "./scenario-cover-patterns";
 
 vi.mock("@/utils/webgl-utils", () => ({ supportsWebGl2: vi.fn(() => false) }));
@@ -30,7 +30,26 @@ const renderCover = (id: string, title = "霧を踏む音") =>
     <ScenarioCover id={id} title={title} system="クトゥルフ神話TRPG 7版" />,
   );
 
+/** 表紙が画面内にあるかどうかを決める(jsdom は交差を判定できない) */
+const stubIntersection = (isIntersecting: boolean) =>
+  vi.stubGlobal(
+    "IntersectionObserver",
+    class {
+      constructor(private callback: (entries: unknown[]) => void) {}
+      observe() {
+        this.callback([{ isIntersecting }]);
+      }
+      unobserve() {}
+      disconnect() {}
+    },
+  );
+
+beforeEach(() => {
+  stubIntersection(true);
+});
+
 afterEach(() => {
+  vi.unstubAllGlobals();
   vi.mocked(supportsWebGl2).mockReturnValue(false);
   vi.restoreAllMocks();
 });
@@ -42,9 +61,17 @@ describe("ScenarioCover", () => {
     const link = screen.getByRole("link");
     expect(link).toHaveAttribute("href", "/trpg/scenario/GodIsInTheTv");
     expect(link).toHaveTextContent("霧を踏む音");
-    expect(link).toHaveStyle({
-      backgroundColor: COVER_PATTERNS.GodIsInTheTv.colorBack,
+    expect(link.querySelector("[style*='background-color']")).toHaveStyle({
+      backgroundColor: getCoverPattern("GodIsInTheTv").colorBack,
     });
+    expect(screen.queryByTestId("pattern")).not.toBeInTheDocument();
+  });
+
+  it("画面から離れている間は模様を描かない", () => {
+    vi.mocked(supportsWebGl2).mockReturnValue(true);
+    stubIntersection(false);
+    renderCover("GodIsInTheTv");
+
     expect(screen.queryByTestId("pattern")).not.toBeInTheDocument();
   });
 

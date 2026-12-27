@@ -17,7 +17,7 @@ const base: Scenario = {
 };
 
 const renderBody = async (scenario?: Scenario) =>
-  render(await ScenarioDetailBody({ scenario }));
+  render(await ScenarioDetailBody({ id: "Sample", scenario }));
 
 describe("ScenarioDetailBody", () => {
   it("専用ページを持つシナリオでは専用ページに登録情報を渡して描画する", async () => {
@@ -50,11 +50,15 @@ describe("ScenarioDetailBody", () => {
     expect(container).not.toHaveTextContent("Chaosium");
   });
 
-  it("本文だけのシナリオは従来の整形表示にする", async () => {
-    await renderBody({ ...base, markdown: "# 従来の本文\n\n## 章\n" });
+  it("本文だけのシナリオは従来の整形表示にし、題名は冒頭に1つだけ出す", async () => {
+    await renderBody({ ...base, markdown: "# サンプル\n\n## 章\n" });
 
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(
-      screen.getByRole("heading", { level: 1, name: "従来の本文" }),
+      screen.getByRole("heading", { level: 1, name: "サンプル" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "章" }),
     ).toBeInTheDocument();
   });
 
