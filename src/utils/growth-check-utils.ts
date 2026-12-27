@@ -62,7 +62,7 @@ const collectGrowthChecks = (
   const checks = new Map<string, GrowthCheck>();
 
   for (const log of dicelog) {
-    if (!log.name.includes(selectName)) continue;
+    if (log.name !== selectName) continue;
     if (selectTab !== "" && log.tab !== selectTab) continue;
 
     const roll = parseCheckRoll(log.content);

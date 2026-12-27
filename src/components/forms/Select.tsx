@@ -1,50 +1,28 @@
 const Select = (props: {
+  label: string;
   selectList: string[];
-  placeholder?: string;
+  value: string;
   onChangeSelectBox: (selectItem: string) => void;
-  /** 1画面に複数置くときに指定する。省略時は従来の "select" */
-  id?: string;
-  ariaLabel?: string;
-  /**
-   * 指定すると placeholder の hidden option を出さず、この値を初期選択にする。
-   * 「すべて」のように選択肢の1つを最初から選んでおきたいときに使う。
-   */
-  defaultValue?: string;
 }) => {
-  const {
-    selectList,
-    placeholder,
-    onChangeSelectBox,
-    id = "select",
-    ariaLabel,
-    defaultValue,
-  } = props;
+  const { label, selectList, value, onChangeSelectBox } = props;
 
   return (
-    <div className="w-full">
+    <label className="block">
+      <span className="mb-2 block text-sm font-semibold text-zinc-600 dark:text-zinc-300">
+        {label}
+      </span>
       <select
-        id={id}
-        aria-label={ariaLabel}
-        defaultValue={defaultValue ?? "default"}
-        onChange={(event) => {
-          onChangeSelectBox(event.target.value);
-        }}
-        className="block py-2.5 px-0 w-full text-sm text-gray-500 bg-transparent border-0 border-b-2 border-gray-200 appearance-none dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-gray-200 peer"
+        value={value}
+        onChange={(event) => onChangeSelectBox(event.target.value)}
+        className="block w-full min-w-40 rounded-lg border border-zinc-300 bg-white py-2 pl-3 pr-9 text-sm text-zinc-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 dark:border-slate-600 dark:bg-slate-800 dark:text-zinc-200"
       >
-        {defaultValue === undefined && (
-          <option value="default" hidden>
-            {placeholder}
+        {selectList.map((selectItem) => (
+          <option key={selectItem} value={selectItem}>
+            {selectItem}
           </option>
-        )}
-        {selectList.map((selectItem) => {
-          return (
-            <option key={selectItem} value={selectItem}>
-              {selectItem}
-            </option>
-          );
-        })}
+        ))}
       </select>
-    </div>
+    </label>
   );
 };
 

@@ -1,16 +1,22 @@
-import { useState } from "react";
-import { FaCopy } from "react-icons/fa"; // Font Awesomeのコピーアイコン
+import { Check, Copy } from "lucide-react";
+import { type ReactNode, useState } from "react";
 import { cn } from "@/utils/class-utils";
 
 const CopyTextBox = (props: {
+  title: string;
+  /** 見出しの横に置く補足(InfoTooltip など) */
+  titleAside?: ReactNode;
   textList: string[];
-  /** 表示領域の高さを変えたいときに指定する(既定は h-96 の固定高) */
+  /** 行の内容に応じた色分け。コピーされる文面には影響しない */
+  getLineClassName?: (text: string) => string | undefined;
+  /** 欄の高さ。中身があふれた分は、見出しを残してスクロールする */
   className?: string;
+  /** コピーされない補足。文面の下に続けて出す */
+  children?: ReactNode;
 }) => {
+  const { title, titleAside, textList, getLineClassName, className, children } =
+    props;
   const [copied, setCopied] = useState(false);
-
-  // コピーするテキスト
-  const { textList, className } = props;
 
   const handleCopy = async () => {
     try {
@@ -22,45 +28,44 @@ const CopyTextBox = (props: {
     }
   };
 
+  const Icon = copied ? Check : Copy;
+
   return (
-    <div className="flex items-center justify-center w-full">
-      <div className="relative bg-gray-100 dark:bg-gray-700 rounded-lg shadow-lg w-full">
-        {/* コピーアイコンボタン */}
+    <div
+      className={cn(
+        "flex w-full flex-col rounded-xl border border-zinc-200 bg-white dark:border-slate-700 dark:bg-slate-950",
+        className,
+      )}
+    >
+      <div className="flex items-center justify-between gap-3 border-b border-zinc-200 py-2 pl-4 pr-2 dark:border-slate-700">
+        <h2 className="flex items-center gap-1.5 whitespace-nowrap font-semibold text-zinc-900 dark:text-white">
+          {title}
+          {titleAside}
+        </h2>
         <button
           type="button"
           onClick={handleCopy}
-          className="absolute top-4 right-4 text-gray-500 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-100 focus:outline-none"
-          title="Copy"
+          aria-label={`${title}をコピー`}
+          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium text-emerald-700 hover:bg-emerald-600/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-300"
         >
-          <FaCopy className="w-6 h-6" />
+          <Icon aria-hidden="true" className="size-4" />
+          <span aria-live="polite">{copied ? "コピーしました" : "コピー"}</span>
         </button>
-
-        {/* コピーするテキスト */}
-        <div
-          className={cn(
-            "p-6 rounded-lg shadow-lg h-96 scrollbar-thin overflow-x-hidden overflow-y-auto",
-            className,
-          )}
-        >
-          {textList.map((text, index) => {
-            return (
-              // biome-ignore lint/suspicious/noArrayIndexKey: lines may repeat, no natural id
-              <p key={`text-${index}`} className="text-sm whitespace-pre-wrap">
-                {text}
-              </p>
-            );
-          })}
-        </div>
-
-        {/* コピー完了メッセージ */}
-        {copied && (
-          <div
-            className="absolute top-2 right-0 left-0 w-fit p-4 mb-4 ml-auto mr-auto text-sm text-green-800 rounded-lg bg-green-50 dark:bg-gray-800 dark:text-green-400 animate-in fade-in duration-300"
-            role="alert"
+      </div>
+      <div className="min-h-0 flex-1 space-y-1 overflow-y-auto overflow-x-hidden p-4 text-zinc-800 scrollbar-thin dark:text-zinc-200">
+        {textList.map((text, index) => (
+          <p
+            // biome-ignore lint/suspicious/noArrayIndexKey: lines may repeat, no natural id
+            key={`text-${index}`}
+            className={cn(
+              "whitespace-pre-wrap break-words text-sm leading-6",
+              getLineClassName?.(text),
+            )}
           >
-            <span className="font-medium">Copied</span>
-          </div>
-        )}
+            {text}
+          </p>
+        ))}
+        {children}
       </div>
     </div>
   );

@@ -20,7 +20,7 @@ const InfoTooltip = (props: { id: string; text: string }) => {
       <span
         id={id}
         role="tooltip"
-        className="absolute left-1/2 -translate-x-1/2 top-full mt-2 z-10 w-72 px-3 py-2 text-xs font-normal text-white bg-gray-900 dark:bg-gray-700 rounded-lg shadow-lg whitespace-pre-wrap invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity duration-150"
+        className="absolute left-1/2 -translate-x-1/2 top-full mt-2 z-10 w-60 px-3 py-2 text-xs font-normal text-white bg-gray-900 dark:bg-gray-700 rounded-lg shadow-lg whitespace-pre-wrap invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity duration-150"
       >
         {text}
       </span>

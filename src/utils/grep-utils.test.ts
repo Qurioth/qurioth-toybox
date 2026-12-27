@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import type { DiceLog } from "@/types/DiceLog";
-import { grepCharactername, grepDicelog, grepTabnames } from "./grep-utils";
+import {
+  countRolls,
+  getRollResults,
+  grepCharactername,
+  grepDicelog,
+  grepTabnames,
+} from "./grep-utils";
 
 // content の HTMLエスケープは convertDicelog が戻すため、ここでは復元済みの文字列を渡す
 const sampleLogs: DiceLog[] = [
@@ -154,5 +160,71 @@ describe("grepTabnames", () => {
 
   it("ログが空なら空配列を返す", () => {
     expect(grepTabnames([])).toEqual([]);
+  });
+});
+
+describe("grepDicelog の名前の一致", () => {
+  it("名前の一部が同じ別人の行は混ぜない", () => {
+    const logs: DiceLog[] = [
+      { tab: "", name: "太郎", content: "目星 成功" },
+      { tab: "", name: "太郎丸", content: "聞き耳 成功" },
+    ];
+
+    expect(grepDicelog(logs, "太郎", [])).toEqual([
+      "**太郎**",
+      "```",
+      "太郎 目星 成功",
+      "```",
+    ]);
+  });
+});
+
+describe("getRollResults", () => {
+  it.each([
+    ["CC<=60 (1D100<=60) ＞ 1 ＞ 1 ＞ クリティカル", ["クリティカル"]],
+    ["CC<=60 (1D100<=60) ＞ 12 ＞ 12 ＞ イクストリーム成功", ["成功"]],
+    ["CC<=60 (1D100<=60) ＞ 88 ＞ 88 ＞ 失敗", ["失敗"]],
+    ["CC<=60 (1D100<=60) ＞ 100 ＞ 100 ＞ ファンブル", ["ファンブル"]],
+    // 6版
+    ["CCB<=60 (1D100<=60) ＞ 1 ＞ 決定的成功/スペシャル", ["クリティカル"]],
+    ["CCB<=60 (1D100<=60) ＞ 10 ＞ スペシャル", ["成功"]],
+    ["CCB<=60 (1D100<=60) ＞ 99 ＞ 致命的失敗", ["ファンブル"]],
+    // 判定ではない行
+    ["説得は成功", []],
+    ["1D6 (1D6) ＞ 3", []],
+    // 繰り返しロール。HTML は " / "、JSON は改行でつながる
+    ["x2 CC<=60 #1 / ＞ 30 ＞ 成功 / #2 / ＞ 90 ＞ 失敗", ["成功", "失敗"]],
+    ["x2 CC<=60 #1\n＞ 30 ＞ 成功\n\n#2\n＞ 90 ＞ 失敗", ["成功", "失敗"]],
+  ])("%s", (content, expected) => {
+    expect(getRollResults(content)).toEqual(expected);
+  });
+});
+
+describe("countRolls", () => {
+  const logs: DiceLog[] = [
+    { tab: "main", name: "アリス", content: "CC<=50 ＞ 20 ＞ 成功" },
+    { tab: "other", name: "アリス", content: "CC<=50 ＞ 30 ＞ 成功" },
+    { tab: "main", name: "ボブ", content: "こんにちは" },
+  ];
+
+  it("判定の多い順に並べる", () => {
+    const roll = (name: string): DiceLog => ({
+      tab: "",
+      name,
+      content: "CC<=50 ＞ 20 ＞ 成功",
+    });
+
+    expect(
+      Array.from(
+        countRolls([roll("NPC"), roll("アリス"), roll("アリス")]).keys(),
+      ),
+    ).toEqual(["アリス", "NPC"]);
+  });
+
+  it("判定をしたキャラクターだけを数え、タブで絞り込める", () => {
+    expect(countRolls(logs)).toEqual(new Map([["アリス", { 成功: 2 }]]));
+    expect(countRolls(logs, "main")).toEqual(
+      new Map([["アリス", { 成功: 1 }]]),
+    );
   });
 });
