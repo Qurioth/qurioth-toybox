@@ -1,8 +1,11 @@
+"use client";
+
+import clsx from "clsx";
 import Link from "next/link";
 import Image from "next/image";
 import { useDarkMode } from "@/contexts/dark-mode-context";
 import { Moon, Sun } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Dialog, DialogPanel } from "@headlessui/react";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 
@@ -16,14 +19,15 @@ const navigation = [
 
 // isDarkMode はハイドレーション後まで確定しないため、テーマごとの出し分けは
 // 両方を描画して CSS で切り替える(state で選ぶと一瞬ライト用が見える)。
-const Logo = () => (
+// onDark は、テーマにかかわらず暗い背景(写真)の上に置くとき。
+const Logo = ({ onDark = false }: { onDark?: boolean }) => (
   <>
     <Image
       src="/favicon-light.png"
       alt=""
       width={28}
       height={28}
-      className="h-7 w-7 shrink-0 dark:hidden"
+      className={clsx("h-7 w-7 shrink-0 dark:hidden", onDark && "hidden")}
       priority
     />
     <Image
@@ -31,7 +35,7 @@ const Logo = () => (
       alt=""
       width={28}
       height={28}
-      className="hidden h-7 w-7 shrink-0 dark:block"
+      className={clsx("h-7 w-7 shrink-0 dark:block", !onDark && "hidden")}
       priority
     />
   </>
@@ -44,20 +48,52 @@ const ThemeIcon = () => (
   </>
 );
 
-const Header = () => {
+type HeaderProps = {
+  /**
+   * 写真の上に重ねるページ(トップ)で指定する。スクロールするまで背景を透明にし、
+   * テーマにかかわらず文字を白にする。
+   */
+  overlay?: boolean;
+};
+
+const Header = ({ overlay = false }: HeaderProps) => {
   const { toggleDarkMode } = useDarkMode();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const transparent = overlay && !scrolled;
+
+  useEffect(() => {
+    if (!overlay) return;
+
+    const updateScrolled = () => setScrolled(window.scrollY > 0);
+    updateScrolled();
+    window.addEventListener("scroll", updateScrolled, { passive: true });
+
+    return () => window.removeEventListener("scroll", updateScrolled);
+  }, [overlay]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-zinc-100/90 backdrop-blur dark:bg-slate-900/90">
+    <header
+      className={clsx(
+        "fixed inset-x-0 top-0 z-50",
+        transparent
+          ? "text-white"
+          : "bg-zinc-100/90 backdrop-blur dark:bg-slate-900/90",
+      )}
+    >
       <nav
         aria-label="Global"
         className="flex items-center justify-between p-6 lg:px-8"
       >
         <div className="flex min-w-0 lg:flex-1">
-          <h1 className="min-w-0 text-base font-bold leading-6 text-gray-900 dark:text-white lg:text-xl">
+          <h1
+            className={clsx(
+              "min-w-0 text-base font-bold leading-6 lg:text-xl",
+              !transparent && "text-gray-900 dark:text-white",
+            )}
+          >
             <Link href="/" className="flex min-w-0 items-center gap-2">
-              <Logo />
+              <Logo onDark={transparent} />
               <span className="block truncate">{siteTitle}</span>
             </Link>
           </h1>
@@ -66,7 +102,10 @@ const Header = () => {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(true)}
-            className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700 dark:text-gray-200"
+            className={clsx(
+              "-m-2.5 inline-flex items-center justify-center rounded-md p-2.5",
+              !transparent && "text-gray-700 dark:text-gray-200",
+            )}
           >
             <span className="sr-only">Open main menu</span>
             <Bars3Icon aria-hidden="true" className="h-6 w-6" />
@@ -89,7 +128,12 @@ const Header = () => {
           <button
             type="button"
             onClick={toggleDarkMode}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-200"
+            className={clsx(
+              "inline-flex h-10 w-10 items-center justify-center rounded-full",
+              transparent
+                ? "bg-slate-950/60"
+                : "bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-200",
+            )}
             aria-label="Toggle dark mode"
           >
             <ThemeIcon />

@@ -21,6 +21,7 @@
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
     "@next/mdx": "^16.5.3",
+    "@paper-design/shaders-react": "0.0.84",
     "clsx": "^2.1.1",
     "lucide-react": "^1.89.0",
     "mermaid": "^12.4.1",

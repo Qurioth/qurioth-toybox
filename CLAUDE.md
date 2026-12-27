@@ -47,6 +47,9 @@ CI もそこから読み取る([ADR-0010](docs/adr/0010-adopt-mise-for-node-vers
 - MDX: `@next/mdx`(シナリオの専用ページ `src/scenarios/<slug>/content.mdx`。設定は `next.config.mjs`、
   要素と部品の対応は `src/mdx-components.tsx`)
 - フローチャート: `mermaid`(シナリオの専用ページで、図のあるページでだけクライアントで読み込む)
+- シェーダー: `@paper-design/shaders-react`(トップページのシナリオの表紙の模様。シナリオごとの模様は
+  `src/components/home/scenario-cover-patterns.ts` に書く。
+  [ADR-0020](docs/adr/0020-shader-scenario-covers.md))
 - 写真: Cloudflare R2 に置き、`workers/photo/` の Worker で `*.workers.dev` から配信する。
   取り込みは `scripts/photo-sync.ts`(`sharp` で圧縮、`aws4fetch` で R2 に送信)。手元の PC でだけ
   動かし、ビルドと CI は生成済みのアルバムデータだけを読む
@@ -61,8 +64,8 @@ src/
     trpg/         TRPG向けツール群(下記参照)
     other/        写真(アルバム単位)・動画などその他コンテンツ
     blurry-blob-demo/  UI実験ページ
-  components/     再利用UIコンポーネント(animata/, forms/, recharts/, scenario/ にサブ分類。
-                  scenario/ はシナリオの専用ページの部品集)
+  components/     再利用UIコンポーネント(animata/, forms/, home/, recharts/, scenario/ にサブ分類。
+                  scenario/ はシナリオの専用ページの部品集、home/ はトップページの部品)
   data/           静的データ(trpg/photograph/scenario/youtube 等ドメインごとにサブフォルダ)
                   scenario/ には本文Markdownの記述規約(README.md)と雛形(template.md)がある
                   photograph/albums/ の json と index.ts は pnpm photo:sync が生成する

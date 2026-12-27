@@ -44,3 +44,4 @@
 | [0017](0017-store-photos-in-r2.md) | 写真を Cloudflare R2 に置き、手元のリストから圧縮して取り込む | Accepted |
 | [0018](0018-dependency-update-2026-12.md) | 2026年12月の依存更新で、上げなかったメジャー版と Corepack の入れ方を決める | Accepted |
 | [0019](0019-drop-spec-kit.md) | spec-kit と画面ごとの spec を廃止する | Accepted |
+| [0020](0020-shader-scenario-covers.md) | トップページのシナリオの表紙を Paper Shaders で描き、写真は動かさない | Accepted |
