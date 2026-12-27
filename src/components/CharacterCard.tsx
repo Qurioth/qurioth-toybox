@@ -1,12 +1,13 @@
 "use client";
 
+import { useAutoScroll } from "@/hooks/use-auto-scroll";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import type { CharacterCardData } from "@/types/CharacterCard";
 import humanIcon from "@/image/human-icon.png";
 import { cn } from "@/utils/class-utils";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { type KeyboardEvent, useState } from "react";
+import { type FocusEvent, type KeyboardEvent, useState } from "react";
 
 const CharacteristicsRadarChart = dynamic(
   () => import("@/components/recharts/CharacteristicsRadarChart"),
@@ -40,6 +41,9 @@ const CharacterCard = (props: { data: CharacterCardData }) => {
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const [reverse, setReverse] = useState(false);
   const [classChanging, setClassChanging] = useState(false);
+  const [isFocusRingShown, setIsFocusRingShown] = useState(false);
+  const skillsScroll = useAutoScroll<HTMLDivElement>();
+  const sectionsScroll = useAutoScroll<HTMLDivElement>();
   const nameTextSizeClass = getNameTextSizeClass(data.name);
 
   const renderName = () => (
@@ -190,6 +194,36 @@ const CharacterCard = (props: { data: CharacterCardData }) => {
     setClassChanging(false);
   };
 
+  /**
+   * 裏面の欄をキーで流す。配信中、ホイールでは一気に下がり、スクロールバーではつかみ損ねると
+   * カードが表に戻ってしまうため。← → は、左右の欄の位置に合わせている。
+   */
+  const scrollBackByKey = (event: KeyboardEvent<HTMLElement>) => {
+    // Alt+← はブラウザの「戻る」なので、修飾キー付きは横取りしない
+    if (!reverse || event.altKey || event.ctrlKey || event.metaKey) {
+      return;
+    }
+
+    const action = {
+      ArrowLeft: skillsScroll.toggle,
+      ArrowRight: sectionsScroll.toggle,
+      ArrowUp: () => {
+        skillsScroll.reset();
+        sectionsScroll.reset();
+      },
+    }[event.key];
+
+    if (!action) {
+      return;
+    }
+
+    event.preventDefault();
+    // 押しっぱなしで、動く・止まるを繰り返さないようにする
+    if (!event.repeat) {
+      action();
+    }
+  };
+
   // md未満では表裏の区別がなく、6要素すべてを縦に並べる。
   // md以上でだけ、表(レーダー・能力値・立ち絵)と裏(技能表・設定)を切り替える。
   const hiddenOnBack = reverse ? "md:hidden" : undefined;
@@ -202,11 +236,17 @@ const CharacterCard = (props: { data: CharacterCardData }) => {
         role: "button",
         tabIndex: 0,
         onClick: flipCard,
+        // クリックで選んだあとでも、キーを押すとブラウザが枠を出し、配信に映ってしまう。
+        // 枠は、Tab などのキー操作でカードに移ってきたときだけ出す
+        onFocus: (event: FocusEvent<HTMLElement>) =>
+          setIsFocusRingShown(event.currentTarget.matches(":focus-visible")),
         onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
           if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
             flipCard();
+            return;
           }
+          scrollBackByKey(event);
         },
       }
     : {};
@@ -220,6 +260,7 @@ const CharacterCard = (props: { data: CharacterCardData }) => {
         "shadow-md bg-slate-50 dark:bg-slate-800 rounded border-2 border-purple-50",
         "md:max-w-[858px] md:h-[452px]",
         classChanging && "animate-rotate-y",
+        !isFocusRingShown && "outline-none",
       )}
     >
       {!classChanging && (
@@ -257,12 +298,16 @@ const CharacterCard = (props: { data: CharacterCardData }) => {
               hiddenOnFront,
             )}
           >
-            <div className="md:scrollbar-thin md:h-full md:overflow-y-auto">
+            <div
+              ref={skillsScroll.ref}
+              className="md:scrollbar-thin md:h-full md:overflow-y-auto"
+            >
               {renderSkillTable()}
             </div>
           </div>
 
           <div
+            ref={sectionsScroll.ref}
             className={cn(
               "m-2 overflow-x-hidden",
               "md:col-start-2 md:row-start-1 md:row-span-2 md:scrollbar-thin md:h-[434px] md:overflow-y-auto",

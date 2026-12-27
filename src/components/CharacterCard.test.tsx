@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { CharacterCardData } from "@/types/CharacterCard";
@@ -155,6 +161,96 @@ describe("CharacterCard", () => {
         timeout: 2000,
       });
       expect(await screen.findAllByTestId("radar-chart")).toHaveLength(1);
+    });
+  });
+
+  describe("裏面をキーで流す", () => {
+    const scrollerOf = (text: string) =>
+      screen.getByText(text).closest("[class*='overflow-y-auto']") as Element;
+
+    const wait = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
+
+    const press = (key: string, init = {}) =>
+      fireEvent.keyDown(screen.getByRole("button"), { key, ...init });
+
+    /** jsdom は大きさを測れないので、どの欄も 100px はみ出していることにする */
+    const renderBack = async () => {
+      stubMatchMedia(true);
+      vi.useFakeTimers();
+      vi.spyOn(Element.prototype, "scrollHeight", "get").mockReturnValue(500);
+      vi.spyOn(Element.prototype, "clientHeight", "get").mockReturnValue(400);
+      render(<CharacterCard data={sampleData} />);
+      fireEvent.click(screen.getByRole("button"));
+      await wait(1000);
+    };
+
+    afterEach(() => {
+      vi.useRealTimers();
+      vi.restoreAllMocks();
+    });
+
+    it("裏返しただけでは動かず、← で技能だけ、→ で設定だけがゆっくり流れる", async () => {
+      await renderBack();
+      const skills = scrollerOf("目星");
+      const sections = scrollerOf("容姿の描写");
+
+      await wait(3000);
+      expect(skills.scrollTop).toBe(0);
+      expect(sections.scrollTop).toBe(0);
+
+      press("ArrowLeft");
+      await wait(1000);
+      expect(skills.scrollTop).toBeGreaterThan(15);
+      expect(skills.scrollTop).toBeLessThan(30);
+      expect(sections.scrollTop).toBe(0);
+
+      press("ArrowRight");
+      await wait(1000);
+      expect(sections.scrollTop).toBeGreaterThan(15);
+    });
+
+    it("同じキーで止まり、もう一度押すと続きから流れる", async () => {
+      await renderBack();
+      const sections = scrollerOf("容姿の描写");
+
+      press("ArrowRight");
+      await wait(1000);
+      press("ArrowRight");
+      const stopped = sections.scrollTop;
+      await wait(1000);
+      expect(sections.scrollTop).toBe(stopped);
+
+      // 押しっぱなしの繰り返しでは切り替わらない
+      press("ArrowRight");
+      press("ArrowRight", { repeat: true });
+      await wait(1000);
+      expect(sections.scrollTop).toBeGreaterThan(stopped);
+    });
+
+    it("下端で止まり、もう一度押すと先頭から流れる", async () => {
+      await renderBack();
+      const sections = scrollerOf("容姿の描写");
+
+      press("ArrowRight");
+      await wait(6000);
+      expect(sections.scrollTop).toBe(100);
+
+      press("ArrowRight");
+      await wait(1000);
+      expect(sections.scrollTop).toBeLessThan(30);
+    });
+
+    it("↑ で両方が先頭に戻って止まる", async () => {
+      await renderBack();
+
+      press("ArrowLeft");
+      press("ArrowRight");
+      await wait(1000);
+      press("ArrowUp");
+      await wait(1000);
+
+      expect(scrollerOf("目星").scrollTop).toBe(0);
+      expect(scrollerOf("容姿の描写").scrollTop).toBe(0);
     });
   });
 
