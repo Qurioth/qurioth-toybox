@@ -381,3 +381,25 @@ MP          13      13       0       0
     });
   });
 });
+
+describe("配信画面に載せるときのカスタム CSS", () => {
+  it("説明とサンプルへのリンクだけが隠れ、入力欄は残る", () => {
+    // 利用中の CSS は body からの入れ子で指定しているため、実際と同じく body の直下に描画する
+    render(
+      <DarkModeProvider>
+        <CharaenoChartPage />
+      </DarkModeProvider>,
+      { container: document.body },
+    );
+
+    const hidden = [
+      ...document.querySelectorAll(
+        "body > div > main > div > div > div > .flex",
+      ),
+    ];
+    expect(hidden).toHaveLength(2);
+    expect(hidden[0]).toHaveClass("tool-intro");
+    expect(hidden[1]).toHaveTextContent("Sample Characters");
+    expect(document.querySelector("body > div > footer")).toBeInTheDocument();
+  });
+});

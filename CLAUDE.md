@@ -86,10 +86,15 @@ workers/photo/    写真を R2 から配信する Cloudflare Worker(Next.js と�
 - `ccfolia-grep` — CCFOLIA のダイスログを解析し、キャラクター毎の成功/失敗(クトゥルフ神話TRPGは
   クリティカル/ファンブルも)を集計する。
 - `charaeno-chart` — Charaeno に保存したキャラクターシート、またはいあきゃらでファイル出力したテキストの
-  ステータスをレーダーチャート表示。
-- `connection-table` — 「ふしぎもののけRPG ゆうやけこやけ」の人間関係(コネクション)管理表。
+  ステータスをレーダーチャート表示。OBS のカスタム CSS で配信に載せている(下記)。
+- `connection-table` — 「ふしぎもののけRPG ゆうやけこやけ」の人間関係(コネクション)管理表。同上。
 - `scenario` — 自作シナリオの一覧・詳細(`src/data/scenario` の Markdown を描画)。
 - `replay` — YouTube のリプレイ動画/配信のまとめ。
+
+`charaeno-chart` と `connection-table` は、OBS のブラウザソースにカスタム CSS を当てて配信画面に載せて
+いる。CSS は `body > div > main > div > div > div > .flex` のように入れ子とクラス名で要素を指すため、
+`Template.tsx` とこの2ページの既存の要素の入れ子や `flex` を変えない。足す要素は配信で隠せるようにする
+(`src/components/ToolIntro.tsx`)。
 
 新しいツールを追加する際は、`trpg/page.tsx` の `toolCards` に足して入口から辿れるようにするのが
 このリポジトリの慣習。

@@ -199,3 +199,15 @@ describe("ConnectionTablePage", () => {
     expect(nameInputs()[0]).toHaveValue("");
   });
 });
+
+describe("配信画面に載せるときのカスタム CSS", () => {
+  it(".tool-intro で説明だけを隠せ、表は残る", () => {
+    renderPage();
+
+    const intro = document.querySelector(".tool-intro");
+    expect(intro).toContainElement(
+      screen.getByRole("heading", { level: 1, name: "Connection Table" }),
+    );
+    expect(intro).not.toContainElement(screen.getByRole("table"));
+  });
+});

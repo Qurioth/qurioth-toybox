@@ -20,6 +20,8 @@ import HorizontalCheckBox from "@/components/forms/HorizontalCheckBox";
 import Select from "@/components/forms/Select";
 import SubmitButton from "@/components/forms/SubmitButton";
 import Template from "@/components/Template";
+import ToolIntro from "@/components/ToolIntro";
+import { LogMotif } from "@/components/ToolMotifs";
 import type { DiceLog } from "@/types/DiceLog";
 import type { GrowthCheck } from "@/types/GrowthCheck";
 import { parseDicelog } from "@/utils/convert-utils";
@@ -131,6 +133,12 @@ export default function CcfoliaGrepPage() {
   return (
     <Template>
       <div className="w-full lg:w-3/5">
+        <ToolIntro
+          title="CCFOLIA Log Grep"
+          description="CCFOLIA から書き出したログを選ぶと、キャラクターごとの成功・失敗と成長チェックを抜き出します。"
+          className="bg-[#0f3a30]"
+          motif={<LogMotif />}
+        />
         <div className="flex gap-6 items-center flex-col ">
           <FileInput label={"CCFOLIA LOG FILE"} readFile={readFile} />
           <Select

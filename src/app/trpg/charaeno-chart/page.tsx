@@ -5,6 +5,8 @@ import PillLink from "@/components/PillLink";
 import FileInput from "@/components/forms/FileInput";
 import SubmitButton from "@/components/forms/SubmitButton";
 import Template from "@/components/Template";
+import ToolIntro from "@/components/ToolIntro";
+import { RadarMotif } from "@/components/ToolMotifs";
 import {
   CHARACTER_SHEET_FETCH_FAILED,
   CHARACTER_SHEET_UNEXPECTED_FORMAT,
@@ -170,6 +172,12 @@ export default function CharaenoChartPage() {
   return (
     <Template>
       <div className="w-full">
+        <ToolIntro
+          title="CoC Character Chart Card"
+          description="Charaeno のシートの URL か、いあきゃら(7版)でテキスト出力したファイルから、能力値のレーダーチャートを作ります。"
+          className="bg-[#1e2150]"
+          motif={<RadarMotif />}
+        />
         <div className="grid grid-cols-1 justify-items-center">
           <form onSubmit={submit} className="w-full mb-6">
             <div className="flex flex-row gap-3 justify-center">
