@@ -1,8 +1,13 @@
 "use client";
 
 import clsx from "clsx";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useMediaQuery } from "@/hooks/use-media-query";
+
+/** 1枚を見せておく時間(ミリ秒)。読み込みが終わって表示されてから数える */
+export const SLIDE_INTERVAL = 8000;
 
 export type HeroPhoto = {
   slug: string;
@@ -20,8 +25,8 @@ type Layers = {
 };
 
 /**
- * トップの写真。写真そのものは動かさず、切り替えのときだけ重ねて入れ替える
- * (揺らす表現は酔いやすいため採らなかった。ADR-0020)。
+ * トップの写真。一定時間ごとに次のアルバムへ進む。写真そのものは動かさず、切り替えのときだけ
+ * 重ねて入れ替える(揺らす表現は酔いやすいため採らなかった。ADR-0020)。
  */
 const HomeHero = ({ photos }: { photos: HeroPhoto[] }) => {
   const [{ previous, current, loading }, setLayers] = useState<Layers>({
@@ -29,16 +34,24 @@ const HomeHero = ({ photos }: { photos: HeroPhoto[] }) => {
     current: 0,
     loading: null,
   });
+  // 押そうとした題名が別のアルバムに変わらないよう、カーソルやフォーカスがある間は進めない
+  const [held, setHeld] = useState(false);
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const shown = photos[current];
 
-  const loadNext = () => {
-    if (loading !== null) return;
-    setLayers({
-      previous: null,
-      current,
-      loading: (current + 1) % photos.length,
-    });
-  };
+  useEffect(() => {
+    if (photos.length < 2 || reducedMotion || held || loading !== null) return;
+    const timer = setTimeout(
+      () =>
+        setLayers({
+          previous: null,
+          current,
+          loading: (current + 1) % photos.length,
+        }),
+      SLIDE_INTERVAL,
+    );
+    return () => clearTimeout(timer);
+  }, [photos.length, reducedMotion, held, current, loading]);
 
   // 読み込みに失敗しても止まらないよう、失敗時も次へ進める(地の色と題名は出る)
   const showLoaded = () => {
@@ -90,24 +103,27 @@ const HomeHero = ({ photos }: { photos: HeroPhoto[] }) => {
           </p>
         </div>
         {shown && (
-          <div className="flex items-center gap-4 text-sm">
-            <p aria-live="polite">
-              <Link
-                href={`/other/photograph/${shown.slug}`}
-                className="underline underline-offset-4 hover:decoration-2"
-              >
-                {shown.title}
-              </Link>
-            </p>
-            {photos.length > 1 && (
-              <button
-                type="button"
-                onClick={loadNext}
-                className="min-h-11 rounded-full bg-slate-950/60 px-5 font-semibold transition-colors hover:bg-slate-950/80 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-400"
-              >
-                次の写真
-              </button>
-            )}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+            <Link
+              href={`/other/photograph/${shown.slug}`}
+              onPointerEnter={() => setHeld(true)}
+              onPointerLeave={() => setHeld(false)}
+              onFocus={() => setHeld(true)}
+              onBlur={() => setHeld(false)}
+              className="underline underline-offset-4 hover:decoration-2"
+            >
+              {shown.title}
+            </Link>
+            <Link
+              href="/other/photograph"
+              className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-slate-950/60 px-5 font-semibold transition-colors hover:bg-slate-950/80 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-400"
+            >
+              アルバム一覧へ
+              <ArrowRight
+                aria-hidden="true"
+                className="size-4 shrink-0 transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+              />
+            </Link>
           </div>
         )}
       </div>

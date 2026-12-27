@@ -1,6 +1,6 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
-import HomeHero from "./HomeHero";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import HomeHero, { SLIDE_INTERVAL } from "./HomeHero";
 
 const photo = (slug: string) => ({
   slug,
@@ -9,57 +9,108 @@ const photo = (slug: string) => ({
   srcSet: "",
 });
 
-const nextButton = () => screen.getByRole("button", { name: "次の写真" });
-const loadingImage = (container: HTMLElement) => {
-  const image = container.querySelector("img.opacity-0");
+const wait = (time: number) => act(() => vi.advanceTimersByTime(time));
+const loadingImage = (container: HTMLElement) =>
+  container.querySelector("img.opacity-0");
+/** 読み込み中の写真に、読み込みの成功か失敗を知らせる */
+const finishLoading = (
+  container: HTMLElement,
+  result: "load" | "error" = "load",
+) => {
+  const image = loadingImage(container);
   if (!image) throw new Error("読み込み中の写真が無い");
-  return image;
+  fireEvent[result](image);
 };
+/** 今の写真のアルバムへのリンク(右のボタンは行き先が変わらない) */
+const albumLink = () => screen.getByRole("link", { name: /^アルバム[a-z]$/ });
+const renderHero = (...slugs: string[]) =>
+  render(<HomeHero photos={slugs.map(photo)} />).container;
+
+beforeEach(() => {
+  vi.useFakeTimers();
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
 
 describe("HomeHero", () => {
-  it("次の写真を読み込み終えるまで、今の写真の題名のままにする", () => {
-    const { container } = render(
-      <HomeHero photos={[photo("a"), photo("b"), photo("c")]} />,
-    );
+  it("一定時間ごとに次のアルバムへ進み、最後の次は最初に戻る", () => {
+    const container = renderHero("a", "b", "c");
 
-    fireEvent.click(nextButton());
-    // 読み込み中に続けて押しても、1枚だけ進む
-    fireEvent.click(nextButton());
-    expect(screen.getByRole("link", { name: "アルバムa" })).toBeInTheDocument();
-
-    fireEvent.load(loadingImage(container));
-    expect(screen.getByRole("link", { name: "アルバムb" })).toBeInTheDocument();
-  });
-
-  it("最後の写真の次は最初に戻る", () => {
-    const { container } = render(
-      <HomeHero photos={[photo("a"), photo("b")]} />,
-    );
-
-    for (const title of ["アルバムb", "アルバムa"]) {
-      fireEvent.click(nextButton());
-      fireEvent.load(loadingImage(container));
-      expect(screen.getByRole("link", { name: title })).toBeInTheDocument();
+    for (const slug of ["b", "c", "a"]) {
+      wait(SLIDE_INTERVAL);
+      finishLoading(container);
+      expect(albumLink()).toHaveTextContent(`アルバム${slug}`);
+      expect(albumLink()).toHaveAttribute("href", `/other/photograph/${slug}`);
     }
   });
 
-  it("写真の読み込みに失敗しても、次へ進める", () => {
-    const { container } = render(
-      <HomeHero photos={[photo("a"), photo("b")]} />,
-    );
+  it("次の写真を読み込み終えるまで、今のアルバムのままにする", () => {
+    const container = renderHero("a", "b");
 
-    fireEvent.click(nextButton());
-    fireEvent.error(loadingImage(container));
+    wait(SLIDE_INTERVAL * 3);
+    expect(albumLink()).toHaveTextContent("アルバムa");
 
-    expect(screen.getByRole("link", { name: "アルバムb" })).toBeInTheDocument();
+    finishLoading(container);
+    expect(albumLink()).toHaveTextContent("アルバムb");
   });
 
-  it("写真が1枚だけなら「次の写真」を出さず、無ければ見出しだけを出す", () => {
-    const { rerender } = render(<HomeHero photos={[photo("a")]} />);
-    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  it("写真の読み込みに失敗しても、次へ進む", () => {
+    const container = renderHero("a", "b");
 
-    rerender(<HomeHero photos={[]} />);
-    expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
-    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    wait(SLIDE_INTERVAL);
+    finishLoading(container, "error");
+
+    expect(albumLink()).toHaveTextContent("アルバムb");
+  });
+
+  it.each([
+    ["カーソルが乗っている", fireEvent.pointerEnter, fireEvent.pointerLeave],
+    ["フォーカスがある", fireEvent.focus, fireEvent.blur],
+  ])("アルバム名に%s間は進めない", (_, enter, leave) => {
+    const container = renderHero("a", "b");
+
+    enter(albumLink());
+    wait(SLIDE_INTERVAL * 3);
+    expect(loadingImage(container)).toBeNull();
+
+    leave(albumLink());
+    wait(SLIDE_INTERVAL);
+    expect(loadingImage(container)).not.toBeNull();
+  });
+
+  it("ボタンはアルバムの一覧へ進む", () => {
+    renderHero("a", "b");
+
+    expect(
+      screen.getByRole("link", { name: "アルバム一覧へ" }),
+    ).toHaveAttribute("href", "/other/photograph");
+  });
+
+  it("動きを減らす設定の端末では進めない", () => {
+    vi.spyOn(window, "matchMedia").mockImplementation(
+      (query) =>
+        ({
+          matches: query.includes("prefers-reduced-motion"),
+          addEventListener: () => {},
+          removeEventListener: () => {},
+        }) as unknown as MediaQueryList,
+    );
+    const container = renderHero("a", "b");
+
+    wait(SLIDE_INTERVAL * 3);
+    expect(loadingImage(container)).toBeNull();
+  });
+
+  it("写真が1枚だけなら進めず、無ければ見出しだけを出す", () => {
+    const container = renderHero("a");
+    wait(SLIDE_INTERVAL * 3);
+    expect(loadingImage(container)).toBeNull();
+
+    renderHero();
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(2);
+    expect(screen.getAllByRole("link", { name: /^アルバム/ })).toHaveLength(2);
   });
 });

@@ -1,5 +1,6 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { SLIDE_INTERVAL } from "@/components/home/HomeHero";
 import { HOME_COVER_ALBUM } from "@/constants/photograph";
 import { DarkModeProvider } from "@/contexts/dark-mode-context";
 import { albums } from "@/data/photograph/albums";
@@ -14,6 +15,10 @@ const renderPage = () =>
     </DarkModeProvider>,
   );
 
+afterEach(() => {
+  vi.useRealTimers();
+});
+
 describe("HomePage", () => {
   it("指定したアルバムから始まり、アルバムへリンクする", () => {
     renderPage();
@@ -23,13 +28,14 @@ describe("HomePage", () => {
     ).toHaveAttribute("href", `/other/photograph/${HOME_COVER_ALBUM}`);
   });
 
-  it("「次の写真」で、撮影日の新しい順に次のアルバムへ切り替わる", () => {
+  it("一定時間で、撮影日の新しい順に次のアルバムへ切り替わる", () => {
+    vi.useFakeTimers();
     const { container } = renderPage();
     const next = sortAlbums(albums).filter(
       ({ slug }) => slug !== HOME_COVER_ALBUM,
     )[0];
 
-    fireEvent.click(screen.getByRole("button", { name: "次の写真" }));
+    act(() => vi.advanceTimersByTime(SLIDE_INTERVAL));
     const loading = container.querySelector("main section img.opacity-0");
     if (!loading) throw new Error("次の写真を読み込んでいない");
     fireEvent.load(loading);
