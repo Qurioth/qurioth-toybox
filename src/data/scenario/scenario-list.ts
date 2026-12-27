@@ -3,7 +3,11 @@ import path from "node:path";
 import type { ComponentType } from "react";
 import { escapeMarkdownText } from "@/utils/markdown-utils";
 
-const readScenarioMarkdown = (fileName: string) => {
+/**
+ * 専用ページをまだ作っていないシナリオの本文を読む(src/data/scenario/README.md 1 章)。
+ * 登録済みのシナリオはすべて移行済みで今は使う行がないが、新しく書き始めるときに使うため残す
+ */
+export const readScenarioMarkdown = (fileName: string) => {
   const markdown = fs.readFileSync(
     path.join(process.cwd(), "src", "data", "scenario", "markdown", fileName),
     "utf8",
@@ -105,7 +109,7 @@ const list: {
     },
     summary:
       "駅がある時代、世界であれば、いつ、どこでも。駅で一人の男性とぶつかることから始まる。",
-    markdown: readScenarioMarkdown("silent-journey.md"),
+    page: () => import("@/scenarios/silent-journey"),
   },
   AgnusDeiQuiTollisPeccataMundi: {
     system: "クトゥルフ神話TRPG 7版",
@@ -120,7 +124,7 @@ const list: {
       max: 6,
     },
     summary: "現代日本。とある教会と併設する孤児院で事件は展開する。",
-    markdown: readScenarioMarkdown("agnus-dei-qui-tollis-peccata-mundi.md"),
+    page: () => import("@/scenarios/agnus-dei-qui-tollis-peccata-mundi"),
   },
   DasDornroschenDesWahnsinnigenKonigs: {
     system: "クトゥルフ神話TRPG 7版",
@@ -135,9 +139,7 @@ const list: {
       max: 4,
     },
     summary: "現代日本。亡くなった芸術家の屋敷を訪れることになる。",
-    markdown: readScenarioMarkdown(
-      "das-dornröschen-des-wahnsinnigen-königs.md",
-    ),
+    page: () => import("@/scenarios/das-dornröschen-des-wahnsinnigen-königs"),
   },
   TheSoundOfSteppingOnFog: {
     system: "クトゥルフ神話TRPG 7版",
@@ -153,7 +155,7 @@ const list: {
     },
     summary:
       "現代日本。知人の笹本 霧江の依頼で山間の片田舎を訪れることになる。",
-    markdown: readScenarioMarkdown("the-sound-of-stepping-on-fog.md"),
+    page: () => import("@/scenarios/the-sound-of-stepping-on-fog"),
   },
   QueenOfTheSea: {
     system: "駆け出しアイドルRPG ビギニングアイドル",
@@ -168,7 +170,7 @@ const list: {
       max: 5,
     },
     summary: "水族館 ビッグ・ブルー で行われるイベントに呼ばれる。",
-    markdown: readScenarioMarkdown("queen-of-the-sea.md"),
+    page: () => import("@/scenarios/queen-of-the-sea"),
   },
   PalateOfTheCrawling: {
     system: "クトゥルフ神話TRPG 7版",
@@ -183,7 +185,7 @@ const list: {
       max: 3,
     },
     summary: "現代日本。知人の家を訪れることから始まる。",
-    markdown: readScenarioMarkdown("palate-of-the-crawling.md"),
+    page: () => import("@/scenarios/palate-of-the-crawling"),
   },
   TheSmileOfTheBangsLessGoddess: {
     system: "クトゥルフ神話TRPG 7版",
@@ -199,7 +201,7 @@ const list: {
     },
     summary:
       "現代日本。帰路の高速道路で渋滞に巻き込まれた探索者たちの前に、一人の男が空から落ちてくる。",
-    markdown: readScenarioMarkdown("the-smile-of-the-bangs-less-goddess.md"),
+    page: () => import("@/scenarios/the-smile-of-the-bangs-less-goddess"),
   },
   Parasite: {
     system: "クトゥルフ神話TRPG 7版",
@@ -229,7 +231,7 @@ const list: {
       max: 3,
     },
     summary: "現代日本。探索者たちはここ数日、悪夢を見続けていた。",
-    markdown: readScenarioMarkdown("shadow-feather.md"),
+    page: () => import("@/scenarios/shadow-feather"),
   },
   Nocturne: {
     system: "クトゥルフ神話TRPG 7版",
@@ -244,7 +246,7 @@ const list: {
       max: 5,
     },
     summary: "現代日本。知人の誘いに乗ってライブに行くことになる。",
-    markdown: readScenarioMarkdown("nocturne.md"),
+    page: () => import("@/scenarios/nocturne"),
   },
 };
 

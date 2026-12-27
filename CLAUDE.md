@@ -111,7 +111,7 @@ NPC・神話生物のステータス表記、正気度の書式、改行の入�
 - 書いたら `src/data/scenario/scenario-list.ts` に登録する(登録しないと一覧にも詳細にも出ない)。
 - 本文の描画は `react-markdown` + `remark-gfm` のみ。生HTMLは描画されず、行内改行には行末の
   半角スペース2つが必要。二次創作の著作権表記は詳細ページ側で自動付与されるため本文に書かない。
-- シナリオは1本ずつ専用ページ(`src/scenarios/<slug>/`)へ移行している。専用ページがあるシナリオは
+- 既存のシナリオはすべて専用ページ(`src/scenarios/<slug>/`)へ移行済み。専用ページがあるシナリオは
   そちらが本文の正で、`scenario-list.ts` には `markdown` の代わりに `page` を書く(元の Markdown は
   削除する)。作り方・部品・移行手順は [src/scenarios/README.md](src/scenarios/README.md) を参照
   ([ADR-0016](docs/adr/0016-scenario-pages-with-mdx.md))。表記規約は専用ページの地の文にも適用する。
