@@ -13,10 +13,12 @@ type Props = {
   id: string;
   title: string;
   system: string;
+  /** 小さく並べるとき。文字を小さくする */
+  compact?: boolean;
 };
 
 /** シナリオ1本の表紙。全体が詳細ページへのリンクで、カーソルやフォーカスが乗った間だけ模様が動く */
-const ScenarioCover = ({ id, title, system }: Props) => {
+const ScenarioCover = ({ id, title, system, compact = false }: Props) => {
   const pattern = getCoverPattern(id);
   const vertical = hasJapanese(title);
   const [active, setActive] = useState(false);
@@ -28,7 +30,10 @@ const ScenarioCover = ({ id, title, system }: Props) => {
       onPointerLeave={() => setActive(false)}
       onFocus={() => setActive(true)}
       onBlur={() => setActive(false)}
-      className="relative isolate flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-l-md rounded-r-xl p-3.5 text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-400 sm:p-5"
+      className={clsx(
+        "relative isolate flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-l-md rounded-r-xl p-3.5 text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-400",
+        !compact && "sm:p-5",
+      )}
     >
       <div className="absolute inset-0 -z-20">
         <ScenarioCoverArt id={id} active={active} />
@@ -45,14 +50,15 @@ const ScenarioCover = ({ id, title, system }: Props) => {
       />
       <h3
         className={clsx(
-          "text-balance font-mincho [word-break:auto-phrase] text-xl font-semibold leading-snug sm:text-2xl md:text-xl lg:text-3xl",
+          "text-balance font-mincho [word-break:auto-phrase] font-semibold leading-snug",
+          compact ? "text-lg" : "text-xl sm:text-2xl md:text-xl lg:text-3xl",
           vertical &&
             "max-h-[80%] self-end tracking-wider [writing-mode:vertical-rl]",
         )}
       >
         {title}
       </h3>
-      <p className="text-xs sm:text-sm">{system}</p>
+      <p className={compact ? "text-[11px]" : "text-xs sm:text-sm"}>{system}</p>
     </Link>
   );
 };

@@ -7,10 +7,13 @@ type ReplayMedia =
   | {
       videoId: string;
       playlistId?: never;
+      thumbnailVideoId?: never;
     }
   | {
       videoId?: never;
       playlistId: string;
+      /** 再生リストの中の、サムネイルに使う動画のID。無いと TRPG の入口の最新3件に出ない */
+      thumbnailVideoId?: string;
     };
 
 export type ReplayVideo = ReplayMedia & {
@@ -26,6 +29,7 @@ export type ReplayVideo = ReplayMedia & {
 export const replayVideos: ReplayVideo[] = [
   {
     playlistId: "PLMHYT6cZ46Wk",
+    thumbnailVideoId: "jrsDTKM9suo",
     trpgSystemName: "クトゥルフ神話TRPG 7版",
     scenarioName: "ヒトナリ・シティ",
     characters: [
