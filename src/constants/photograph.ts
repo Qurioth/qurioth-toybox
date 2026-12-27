@@ -11,7 +11,7 @@ export const PHOTO_WIDTHS = [640, 1280] as const;
 export const PHOTO_ROW_HEIGHT = 420;
 
 /**
- * `/other` の Photograph のカードに表紙を使うアルバムの slug(src/data/photograph/albums/<slug>.json)。
- * 無い slug を書いたときは、撮影日の最も新しいアルバムの表紙を使う。
+ * トップページで最初に出すアルバムの slug(src/data/photograph/albums/<slug>.json)。
+ * 無い slug を書いたときは、撮影日の最も新しいアルバムから始まる。
  */
-export const OTHER_COVER_ALBUM = "2026-10-25-penguin-aquarium";
+export const HOME_COVER_ALBUM = "2026-10-25-penguin-aquarium";

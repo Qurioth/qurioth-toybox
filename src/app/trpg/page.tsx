@@ -1,12 +1,7 @@
-import {
-  ArrowRight,
-  ChartNoAxesCombined,
-  ExternalLink,
-  Search,
-  Table2,
-} from "lucide-react";
+import { ArrowRight, ChartNoAxesCombined, Search, Table2 } from "lucide-react";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import EntranceSection from "@/components/entrance/EntranceSection";
+import VideoLink from "@/components/entrance/VideoLink";
 import ScenarioCover from "@/components/home/ScenarioCover";
 import Template from "@/components/Template";
 import scenarios from "@/data/scenario/scenario-list";
@@ -55,46 +50,17 @@ const toolCards = [
   },
 ];
 
-const Section = ({
-  id,
-  title,
-  link,
-  children,
-}: {
-  id: string;
-  title: string;
-  link?: ReactNode;
-  children: ReactNode;
-}) => (
-  <section aria-labelledby={id}>
-    <div className="mb-4 flex items-baseline justify-between gap-4">
-      <h2
-        id={id}
-        className="text-2xl font-extrabold text-gray-950 dark:text-white sm:text-3xl"
-      >
-        {title}
-      </h2>
-      {link}
-    </div>
-    {children}
-  </section>
-);
-
-const moreLinkClassName =
-  "inline-flex items-center gap-1.5 text-sm underline underline-offset-4 hover:decoration-2";
-
 export default function TrpgPage() {
   return (
     <Template>
       <div className="flex w-full max-w-6xl flex-col gap-12">
-        <Section
+        <EntranceSection
           id="trpg-scenario"
           title="Scenario"
-          link={
-            <Link href="/trpg/scenario" className={moreLinkClassName}>
-              {scenarioEntries.length}本すべて見る
-            </Link>
-          }
+          more={{
+            href: "/trpg/scenario",
+            label: `${scenarioEntries.length}本すべて見る`,
+          }}
         >
           {/* 狭い画面では横に送る。端が画面の外へ続いて見えるよう、余白の分だけ広げる */}
           <ul className="scrollbar-subtle -mx-8 flex snap-x scroll-px-8 gap-3 overflow-x-auto px-8 pb-2 lg:mx-0 lg:grid lg:grid-cols-6 lg:gap-4 lg:overflow-visible lg:px-0 lg:pb-0">
@@ -111,16 +77,15 @@ export default function TrpgPage() {
                 </li>
               ))}
           </ul>
-        </Section>
+        </EntranceSection>
 
-        <Section
+        <EntranceSection
           id="trpg-replay"
           title="Replay"
-          link={
-            <Link href="/trpg/replay" className={moreLinkClassName}>
-              {replayVideos.length}件すべて見る
-            </Link>
-          }
+          more={{
+            href: "/trpg/replay",
+            label: `${replayVideos.length}件すべて見る`,
+          }}
         >
           <ul className="grid gap-4 sm:grid-cols-3">
             {latestReplays.map(
@@ -132,43 +97,23 @@ export default function TrpgPage() {
                 playedAt,
               }) => (
                 <li key={href}>
-                  <a
+                  <VideoLink
                     href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block rounded-lg focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-400"
+                    thumbnailId={thumbnailId}
+                    title={scenarioName}
                   >
-                    <div className="aspect-video overflow-hidden rounded-lg bg-zinc-200 dark:bg-slate-800">
-                      {/* biome-ignore lint/performance/noImgElement: YouTube が配信する画像を、そのままの大きさで出す */}
-                      <img
-                        src={`https://i.ytimg.com/vi/${thumbnailId}/hqdefault.jpg`}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                        className="size-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
-                      />
-                    </div>
-                    <h3 className="mt-2.5 flex items-start justify-between gap-2 font-bold text-gray-950 dark:text-white">
-                      {scenarioName}
-                      <ExternalLink
-                        aria-label="YouTube で開く"
-                        className="mt-1 size-4 shrink-0 text-gray-400"
-                      />
-                    </h3>
-                    <p className="mt-0.5 text-sm text-gray-600 dark:text-gray-300">
-                      {trpgSystemName}・
-                      <span className="whitespace-nowrap">{playedAt}</span>
-                    </p>
-                  </a>
+                    {trpgSystemName}・
+                    <span className="whitespace-nowrap">{playedAt}</span>
+                  </VideoLink>
                 </li>
               ),
             )}
           </ul>
-        </Section>
+        </EntranceSection>
 
         <HistoryBand />
 
-        <Section id="trpg-tools" title="Tools">
+        <EntranceSection id="trpg-tools" title="Tools">
           <ul className="divide-y divide-zinc-300 border-y border-zinc-300 dark:divide-slate-700 dark:border-slate-700">
             {toolCards.map(({ title, href, description, meta, icon: Icon }) => (
               <li key={href}>
@@ -200,7 +145,7 @@ export default function TrpgPage() {
               </li>
             ))}
           </ul>
-        </Section>
+        </EntranceSection>
       </div>
     </Template>
   );

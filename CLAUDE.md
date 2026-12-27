@@ -64,8 +64,9 @@ src/
     trpg/         TRPG向けツール群(下記参照)
     other/        写真(アルバム単位)・動画などその他コンテンツ
     blurry-blob-demo/  UI実験ページ
-  components/     再利用UIコンポーネント(animata/, forms/, home/, recharts/, scenario/ にサブ分類。
-                  scenario/ はシナリオの専用ページの部品集、home/ はトップページの部品)
+  components/     再利用UIコンポーネント(animata/, entrance/, forms/, home/, recharts/, scenario/ にサブ分類。
+                  scenario/ はシナリオの専用ページの部品集、home/ はトップページの部品、
+                  entrance/ は /trpg と /other の入口で共通の部品)
   data/           静的データ(trpg/photograph/scenario/youtube 等ドメインごとにサブフォルダ)
                   scenario/ には本文Markdownの記述規約(README.md)と雛形(template.md)がある
                   photograph/albums/ の json と index.ts は pnpm photo:sync が生成する

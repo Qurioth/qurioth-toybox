@@ -3,7 +3,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import HomeHero, { type HeroPhoto } from "@/components/home/HomeHero";
 import ScenarioCover from "@/components/home/ScenarioCover";
-import { OTHER_COVER_ALBUM } from "@/constants/photograph";
+import { HOME_COVER_ALBUM } from "@/constants/photograph";
 import { TRPG_HISTORY_URL } from "@/constants/trpg";
 import { albums } from "@/data/photograph/albums";
 import scenarios from "@/data/scenario/scenario-list";
@@ -17,11 +17,11 @@ import {
 /** 表紙を並べるシナリオの数。scenario-list.ts の先頭から取る */
 const SCENARIO_COVER_COUNT = 4;
 
-// `/other` の表紙と同じアルバムから始め、残りは撮影日の新しい順に続ける
+// 指定したアルバムから始め、残りは撮影日の新しい順に続ける
 const sortedAlbums = sortAlbums(albums);
 const heroPhotos: HeroPhoto[] = [
-  ...sortedAlbums.filter(({ slug }) => slug === OTHER_COVER_ALBUM),
-  ...sortedAlbums.filter(({ slug }) => slug !== OTHER_COVER_ALBUM),
+  ...sortedAlbums.filter(({ slug }) => slug === HOME_COVER_ALBUM),
+  ...sortedAlbums.filter(({ slug }) => slug !== HOME_COVER_ALBUM),
 ].map((album) => {
   const cover = albumCover(album);
   return {
