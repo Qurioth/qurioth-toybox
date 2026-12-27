@@ -47,7 +47,7 @@ CI もそこから読み取る([ADR-0010](docs/adr/0010-adopt-mise-for-node-vers
 - MDX: `@next/mdx`(シナリオの専用ページ `src/scenarios/<slug>/content.mdx`。設定は `next.config.mjs`、
   要素と部品の対応は `src/mdx-components.tsx`)
 - フローチャート: `mermaid`(シナリオの専用ページで、図のあるページでだけクライアントで読み込む)
-- シェーダー: `@paper-design/shaders-react`(トップページのシナリオの表紙の模様。シナリオごとの模様は
+- シェーダー: `@paper-design/shaders-react`(トップページ・シナリオの一覧と詳細に出す表紙の模様。シナリオごとの模様は
   `src/components/home/scenario-cover-patterns.ts` に書く。
   [ADR-0020](docs/adr/0020-shader-scenario-covers.md))
 - 写真: Cloudflare R2 に置き、`workers/photo/` の Worker で `*.workers.dev` から配信する。

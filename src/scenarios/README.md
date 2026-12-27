@@ -59,7 +59,9 @@ src/scenarios/<slug>/
   `label` を見出しにして常に表示する。それより狭い画面では、目次と同じく右下の「`label`」ボタンから
   開くパネルにする(目次のボタンがある幅では、その上に並ぶ)。目次を左・フローチャートを右にする例は
   `src/scenarios/parasite/index.tsx`。狭い列に図を置くときは `<Flowchart fit />` で列の幅に収める。
-- 権利表記とタブ名は詳細画面が付けるので、ページには書かない。
+- 冒頭の帯(タイトル・登録情報・表紙の模様)、権利表記、タブ名は詳細画面が付けるので、ページには書かない。
+- 表紙の模様はトップ・一覧・詳細で共通で、`src/components/home/scenario-cover-patterns.ts` に
+  シナリオIDごとに書く。無ければ共通の模様になる。
 - 他のシナリオに影響しないよう、グローバルな CSS は足さない。スタイルはページの要素の中で
   Tailwind のクラスとして書く。
 
@@ -92,7 +94,7 @@ MDX で気を付けること:
 
 | 部品 | 使い方 |
 | -- | -- |
-| `<ScenarioOverview subtitle="…">リード</ScenarioOverview>` | 冒頭の概要。タイトル・システム・人数・時間は登録情報から出る |
+| `<ScenarioOverview subtitle="…">リード</ScenarioOverview>` | 概要のカード。タイトル・システム・人数・時間は詳細画面の冒頭に出るので書かない |
 | `<ScenarioToc />` | 目次を本文の中に置く(`toc="sidebar"` を使わない場合) |
 | `<NpcCard npc={npcs.key}>プロフィール・セリフ例など</NpcCard>` | NPC カード。立ち絵は名前の横に顔の丸いアイコンで出す(選ぶと全体を開く)。「CCFOLIA コマ出力」でコマを持ち出せる |
 | `<StatGrid stats={{ abilities: […], derived: […] }}>補足</StatGrid>` | 能力値の格子(場面の中の敵など) |

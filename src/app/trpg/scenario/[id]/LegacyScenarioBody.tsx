@@ -6,6 +6,8 @@ const LegacyScenarioBody = ({ markdown }: { markdown?: string }) => (
   <ReactMarkdown
     remarkPlugins={[remarkGfm]}
     components={{
+      // 題名は ScenarioHero が出す
+      h1: () => null,
       img: ({ node, alt, ...props }) => (
         // biome-ignore lint/performance/noImgElement: markdown-provided image, size unknown at build time
         <img

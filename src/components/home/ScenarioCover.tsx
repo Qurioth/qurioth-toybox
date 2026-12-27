@@ -1,20 +1,10 @@
 "use client";
 
 import clsx from "clsx";
-import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { useMediaQuery } from "@/hooks/use-media-query";
-import { supportsWebGl2 } from "@/utils/webgl-utils";
-import {
-  COVER_PATTERNS,
-  DEFAULT_COVER_PATTERN,
-} from "./scenario-cover-patterns";
-
-// 模様は飾りなので、題名とリンクを出したあとに読み込む
-const CoverPatternCanvas = dynamic(() => import("./CoverPatternCanvas"), {
-  ssr: false,
-});
+import { useState } from "react";
+import ScenarioCoverArt from "./ScenarioCoverArt";
+import { getCoverPattern } from "./scenario-cover-patterns";
 
 /** ひらがな・カタカナ・漢字を含むか。英語だけの題名は縦書きだと読みにくいため、横書きにする */
 const hasJapanese = (text: string) => /[぀-ヿ一-鿿]/.test(text);
@@ -27,15 +17,9 @@ type Props = {
 
 /** シナリオ1本の表紙。全体が詳細ページへのリンクで、カーソルやフォーカスが乗った間だけ模様が動く */
 const ScenarioCover = ({ id, title, system }: Props) => {
-  const pattern = COVER_PATTERNS[id] ?? DEFAULT_COVER_PATTERN;
+  const pattern = getCoverPattern(id);
   const vertical = hasJapanese(title);
-  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [active, setActive] = useState(false);
-  const [canDraw, setCanDraw] = useState(false);
-
-  useEffect(() => {
-    setCanDraw(supportsWebGl2());
-  }, []);
 
   return (
     <Link
@@ -44,16 +28,10 @@ const ScenarioCover = ({ id, title, system }: Props) => {
       onPointerLeave={() => setActive(false)}
       onFocus={() => setActive(true)}
       onBlur={() => setActive(false)}
-      style={{ backgroundColor: pattern.colorBack }}
       className="relative isolate flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-l-md rounded-r-xl p-3.5 text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-400 sm:p-5"
     >
-      <div aria-hidden="true" className="absolute inset-0 -z-20">
-        {canDraw && (
-          <CoverPatternCanvas
-            pattern={pattern}
-            animated={active && !reducedMotion}
-          />
-        )}
+      <div className="absolute inset-0 -z-20">
+        <ScenarioCoverArt id={id} active={active} />
       </div>
       {/* 模様の上でも文字が読めるよう、文字のある側だけ地の色に近づける */}
       <div

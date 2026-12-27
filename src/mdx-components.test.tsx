@@ -92,7 +92,7 @@ describe("mdx-components(専用ページの要素と部品)", () => {
     );
   });
 
-  it("概要は詳細画面から受け取った登録情報を出す", async () => {
+  it("概要はリードだけを出す", async () => {
     const { default: Content } = await evaluate(
       "<ScenarioOverview>舞台は現代の日本。</ScenarioOverview>",
       { ...runtime, useMDXComponents },
@@ -110,11 +110,7 @@ describe("mdx-components(専用ページの要素と部品)", () => {
       </ScenarioPage>,
     );
 
-    expect(
-      screen.getByRole("heading", { level: 1, name: "サンプル" }),
-    ).toBeInTheDocument();
-    expect(screen.getByText("3人")).toBeInTheDocument();
-    expect(screen.getByText(/5～6\s*時間程度/)).toBeInTheDocument();
     expect(screen.getByText("舞台は現代の日本。")).toBeInTheDocument();
+    expect(screen.queryByText("サンプル")).not.toBeInTheDocument();
   });
 });
