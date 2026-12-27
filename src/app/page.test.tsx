@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { OTHER_COVER_ALBUM } from "@/constants/photograph";
+import { HOME_COVER_ALBUM } from "@/constants/photograph";
 import { DarkModeProvider } from "@/contexts/dark-mode-context";
 import { albums } from "@/data/photograph/albums";
 import scenarios from "@/data/scenario/scenario-list";
@@ -15,18 +15,18 @@ const renderPage = () =>
   );
 
 describe("HomePage", () => {
-  it("/other の表紙と同じアルバムから始まり、アルバムへリンクする", () => {
+  it("指定したアルバムから始まり、アルバムへリンクする", () => {
     renderPage();
 
     expect(
-      screen.getByRole("link", { name: albums[OTHER_COVER_ALBUM].title }),
-    ).toHaveAttribute("href", `/other/photograph/${OTHER_COVER_ALBUM}`);
+      screen.getByRole("link", { name: albums[HOME_COVER_ALBUM].title }),
+    ).toHaveAttribute("href", `/other/photograph/${HOME_COVER_ALBUM}`);
   });
 
   it("「次の写真」で、撮影日の新しい順に次のアルバムへ切り替わる", () => {
     const { container } = renderPage();
     const next = sortAlbums(albums).filter(
-      ({ slug }) => slug !== OTHER_COVER_ALBUM,
+      ({ slug }) => slug !== HOME_COVER_ALBUM,
     )[0];
 
     fireEvent.click(screen.getByRole("button", { name: "次の写真" }));
@@ -64,5 +64,11 @@ describe("HomePage", () => {
     ]) {
       expect(screen.getByRole("link", { name })).toHaveAttribute("href", href);
     }
+  });
+});
+
+describe("HOME_COVER_ALBUM", () => {
+  it("存在するアルバムを指している(書き間違えると最新のアルバムに変わってしまうため)", () => {
+    expect(Object.keys(albums)).toContain(HOME_COVER_ALBUM);
   });
 });

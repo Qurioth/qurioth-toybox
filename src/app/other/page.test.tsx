@@ -1,11 +1,10 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { OTHER_COVER_MOVIE } from "@/constants/movie";
-import { OTHER_COVER_ALBUM } from "@/constants/photograph";
 import { DarkModeProvider } from "@/contexts/dark-mode-context";
 import { albums } from "@/data/photograph/albums";
 import { movieVideos } from "@/data/youtube/movie/movie-videos";
-import { albumCover, photoUrl } from "@/utils/photograph-utils";
+import { sortMoviesByShotAt } from "@/utils/movie-utils";
+import { albumCover, photoUrl, sortAlbums } from "@/utils/photograph-utils";
 import OtherPage from "./page";
 
 const renderPage = () =>
@@ -15,74 +14,53 @@ const renderPage = () =>
     </DarkModeProvider>,
   );
 
-const card = (name: string) => {
-  const heading = screen.getByRole("heading", { level: 2, name });
-  const link = heading.closest("a");
-  if (!link) throw new Error(`${name} のカードがリンクになっていない`);
-  return link;
-};
+/** 区分に並ぶ項目の、題名・リンク先・画像 */
+const items = (region: string) =>
+  within(screen.getByRole("region", { name: region }))
+    .getAllByRole("listitem")
+    .map((item) => ({
+      title: within(item).getByRole("heading", { level: 3 }).textContent,
+      href: within(item).getByRole("link").getAttribute("href"),
+      image: item.querySelector("img")?.getAttribute("src"),
+    }));
 
-describe("OtherPage の区分", () => {
-  it("写真・動画の順に区分のカードが並ぶ", () => {
+describe("OtherPage", () => {
+  it("撮影日の新しいアルバム5つを、最新の1つだけ大きい画像で並べる", () => {
     renderPage();
 
-    const headings = screen
-      .getAllByRole("heading", { level: 2 })
-      .map((heading) => heading.textContent);
-    expect(headings).toEqual(["Photograph", "Movie"]);
-  });
-
-  it("各区分のカードがそれぞれの一覧画面を指す", () => {
-    renderPage();
-
-    expect(card("Photograph")).toHaveAttribute("href", "/other/photograph");
-    expect(card("Movie")).toHaveAttribute("href", "/other/movie");
-  });
-
-  it("カードに件数を出す", () => {
-    renderPage();
-
-    expect(
-      within(card("Photograph")).getByText(
-        `${Object.keys(albums).length}アルバム`,
-      ),
-    ).toBeInTheDocument();
-    expect(
-      within(card("Movie")).getByText(`${movieVideos.length}本`),
-    ).toBeInTheDocument();
-  });
-
-  it("写真のカードの画像は、指定したアルバムの表紙", () => {
-    renderPage();
-
-    const image = card("Photograph").querySelector("img");
-    expect(image).toHaveAttribute(
-      "src",
-      photoUrl(albumCover(albums[OTHER_COVER_ALBUM]).key, 1280),
+    expect(items("Photograph")).toEqual(
+      sortAlbums(albums)
+        .slice(0, 5)
+        .map((album, index) => ({
+          title: album.title,
+          href: `/other/photograph/${album.slug}`,
+          image: photoUrl(albumCover(album).key, index === 0 ? 1280 : 640),
+        })),
     );
   });
 
-  it("動画のカードの画像は、指定した動画のサムネイル", () => {
+  it("撮影日の新しい動画3本を、YouTube へのリンクで並べる", () => {
     renderPage();
 
-    const image = card("Movie").querySelector("img");
-    expect(image).toHaveAttribute(
-      "src",
-      `https://i.ytimg.com/vi/${OTHER_COVER_MOVIE}/hqdefault.jpg`,
+    expect(items("Movie")).toEqual(
+      sortMoviesByShotAt(movieVideos)
+        .slice(0, 3)
+        .map(({ videoId, title }) => ({
+          title,
+          href: `https://www.youtube.com/watch?v=${videoId}`,
+          image: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+        })),
     );
   });
-});
 
-describe("OTHER_COVER_MOVIE", () => {
-  it("動画一覧にある動画を指している(書き間違えると最新の動画に変わってしまうため)", () => {
-    expect(movieVideos.map(({ videoId }) => videoId)).toContain(
-      OTHER_COVER_MOVIE,
-    );
-  });
-});
+  it("各一覧へリンクする", () => {
+    renderPage();
 
-describe("OTHER_COVER_ALBUM", () => {
-  it("存在するアルバムを指している(書き間違えると最新のアルバムに変わってしまうため)", () => {
-    expect(Object.keys(albums)).toContain(OTHER_COVER_ALBUM);
+    for (const [name, href] of [
+      ["アルバムをすべて見る", "/other/photograph"],
+      ["動画をすべて見る", "/other/movie"],
+    ]) {
+      expect(screen.getByRole("link", { name })).toHaveAttribute("href", href);
+    }
   });
 });

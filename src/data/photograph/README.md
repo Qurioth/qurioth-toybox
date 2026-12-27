@@ -81,8 +81,8 @@ Worker を変えたら、デプロイ後に `curl -I <Worker の URL>/<キー>-6
 - **アルバムを消す**: `albums/<slug>.txt` と `albums/<slug>.json` を消してから、残っている
   どれかのアルバムで `pnpm photo:sync <slug> --prune`(または `pnpm photo:sync --all --prune`)を
   実行する。`index.ts` が作り直され、画像も R2 から消える。
-- **`/other` のカードの写真を変える**: `src/constants/photograph.ts` の `OTHER_COVER_ALBUM` に
-  アルバムの slug を書く。カードにはそのアルバムの表紙が出る。`photo:sync` は要らない。
+- **トップページで最初に出す写真を変える**: `src/constants/photograph.ts` の `HOME_COVER_ALBUM` に
+  アルバムの slug を書く。そのアルバムの表紙が出る。`photo:sync` は要らない。
 
 ## うまくいかないとき
 

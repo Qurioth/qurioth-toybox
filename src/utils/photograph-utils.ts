@@ -33,12 +33,6 @@ export const sortAlbums = (
       return a.slug < b.slug ? -1 : 1;
     });
 
-/** 指定した slug のアルバム。無ければ撮影日の最も新しいアルバム。アルバムが1つも無ければ undefined */
-export const pickAlbum = (
-  albums: Record<string, Album>,
-  slug: string,
-): Album | undefined => albums[slug] ?? sortAlbums(albums)[0];
-
 /** 行の高さの目安(px)。幅 375px の端末でも1行に2枚前後が並ぶよう、表示幅の半分までにする */
 export const rowTargetHeight = (width: number): number =>
   Math.min(PHOTO_ROW_HEIGHT, width / 2);
