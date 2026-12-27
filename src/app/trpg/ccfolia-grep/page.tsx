@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import CopyTextBox from "@/components/CopyTextBox";
+import FileDropZone from "@/components/forms/FileDropZone";
 import HorizontalCheckBox from "@/components/forms/HorizontalCheckBox";
-import LogDropZone from "@/components/forms/LogDropZone";
 import Select from "@/components/forms/Select";
 import InfoTooltip from "@/components/InfoTooltip";
 import Template from "@/components/Template";
@@ -107,8 +107,10 @@ export default function CcfoliaGrepPage() {
           motif={<LogMotif />}
           compact={fileName !== ""}
         />
-        <LogDropZone
+        <FileDropZone
           label={CCFOLIA_LOG_FILE}
+          hint="CCFOLIA から書き出した HTML か JSON。ファイルはこのブラウザの中だけで読みます。"
+          tone="emerald"
           fileName={fileName}
           onSelectFile={readFile}
         />

@@ -33,7 +33,7 @@ const ToolIntro = ({
     className={cn(
       "tool-intro relative isolate mx-auto flex w-full max-w-7xl overflow-hidden rounded-l-md rounded-r-xl text-white",
       compact
-        ? "mb-4 items-center gap-4 px-4 py-3"
+        ? "mb-6 items-center gap-4 px-4 py-3"
         : "mb-8 min-h-44 flex-col justify-end p-5 sm:min-h-52 sm:p-8",
       className,
     )}
