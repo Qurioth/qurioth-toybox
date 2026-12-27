@@ -1,9 +1,19 @@
 "use client";
 
+import { useState } from "react";
+import CopyTextBox from "@/components/CopyTextBox";
+import HorizontalCheckBox from "@/components/forms/HorizontalCheckBox";
+import LogDropZone from "@/components/forms/LogDropZone";
+import Select from "@/components/forms/Select";
+import InfoTooltip from "@/components/InfoTooltip";
+import Template from "@/components/Template";
+import ToolIntro from "@/components/ToolIntro";
+import { LogMotif } from "@/components/ToolMotifs";
 import { DICELOG_RESULT } from "@/constants/dicelog";
 import {
   ALL_TABS,
-  CHARACTER_NAME,
+  CCFOLIA_LOG_FILE,
+  CCFOLIA_LOG_UNREADABLE,
   EXCLUDE_MYTHOS_AND_CREDIT,
   GREP_RESULT_HEADING,
   GROWTH_CHECK,
@@ -13,19 +23,11 @@ import {
   SUCCESS_LEVEL,
   TAB_NAME,
 } from "@/constants/message";
-import CopyTextBox from "@/components/CopyTextBox";
-import InfoTooltip from "@/components/InfoTooltip";
-import FileInput from "@/components/forms/FileInput";
-import HorizontalCheckBox from "@/components/forms/HorizontalCheckBox";
-import Select from "@/components/forms/Select";
-import SubmitButton from "@/components/forms/SubmitButton";
-import Template from "@/components/Template";
-import ToolIntro from "@/components/ToolIntro";
-import { LogMotif } from "@/components/ToolMotifs";
 import type { DiceLog } from "@/types/DiceLog";
-import type { GrowthCheck } from "@/types/GrowthCheck";
 import { parseDicelog } from "@/utils/convert-utils";
 import {
+  countRolls,
+  getRollResults,
   grepCharactername,
   grepDicelog,
   grepTabnames,
@@ -34,7 +36,7 @@ import {
   collectGrowthChecks,
   formatGrowthChecks,
 } from "@/utils/growth-check-utils";
-import { useState, useRef } from "react";
+import CharacterPicker from "./CharacterPicker";
 
 const LEVEL_LIST = [
   DICELOG_RESULT.CRITICAL,
@@ -43,176 +45,159 @@ const LEVEL_LIST = [
   DICELOG_RESULT.FUMBLE,
 ];
 
+/** クリティカルとファンブルの行を目立たせる */
+const getLogLineClassName = (text: string) => {
+  const results = getRollResults(text);
+
+  if (results.includes(DICELOG_RESULT.FUMBLE)) {
+    return "font-semibold text-rose-700 dark:text-rose-400";
+  }
+  if (results.includes(DICELOG_RESULT.CRITICAL)) {
+    return "font-semibold text-amber-700 dark:text-amber-300";
+  }
+  return undefined;
+};
+
 export default function CcfoliaGrepPage() {
-  const [nameList, setNameList] = useState<string[]>([]);
-  const [tabList, setTabList] = useState<string[]>([]);
-  // ファイルを読み込み直したらタブの選択を「すべて」に戻すため、Select を key で再マウントする
-  const [fileVersion, setFileVersion] = useState(0);
-  const [resultText, setResultText] = useState<string[]>([]);
-  const [growthChecks, setGrowthChecks] = useState<GrowthCheck[]>([]);
-  // 成長チェック一覧の見出しは実行時の名前で固定する(実行後に選択を変えても一覧は変わらない)
-  const [growthCheckText, setGrowthCheckText] = useState<string[]>([]);
-  const dicelog = useRef<DiceLog[]>([]);
-  const selectName = useRef<string>("");
-  // 空文字が「すべて」(タブで絞り込まない)
-  const selectTab = useRef<string>("");
-  const checkLevelList = useRef<string[]>([
+  const [fileName, setFileName] = useState("");
+  const [dicelog, setDicelog] = useState<DiceLog[]>([]);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [selectedName, setSelectedName] = useState("");
+  const [selectedTab, setSelectedTab] = useState(ALL_TABS);
+  const [levels, setLevels] = useState<string[]>([
     DICELOG_RESULT.CRITICAL,
     DICELOG_RESULT.SUCCESS,
   ]);
-  const excludeMythosAndCredit = useRef<boolean>(true);
+  const [excludeMythosAndCredit, setExcludeMythosAndCredit] = useState(true);
 
-  const readFile = async (file?: File) => {
-    if (file) {
-      try {
-        const reader = new FileReader();
+  /** 読み込んだログに差し替える。前のログの選択が残らないよう、人とタブも選び直す */
+  const showLog = (name: string, logs: DiceLog[]) => {
+    const names = grepCharactername(logs);
+    const isReadable = names.length > 0;
+    const [topRoller] = countRolls(logs).keys();
 
-        // ファイルの読み込みが完了した時の処理
-        reader.onload = () => {
-          const dicelogString = reader.result as string;
-          dicelog.current = parseDicelog(dicelogString);
-          setNameList(grepCharactername(dicelog.current));
-          setTabList(grepTabnames(dicelog.current));
-          selectTab.current = "";
-          setFileVersion((version) => version + 1);
-        };
-
-        // テキストファイルを読み込む
-        reader.readAsText(file);
-      } catch (e) {
-        console.error(e);
-      }
-    }
+    setFileName(isReadable ? name : "");
+    setDicelog(isReadable ? logs : []);
+    setErrorMessage(isReadable ? "" : CCFOLIA_LOG_UNREADABLE);
+    setSelectedName(topRoller ?? names[0] ?? "");
+    setSelectedTab(ALL_TABS);
   };
 
-  const onChangeSelectBox = (selectItem: string) => {
-    selectName.current = selectItem;
+  const readFile = (file: File) => {
+    const reader = new FileReader();
+    reader.onload = () =>
+      showLog(file.name, parseDicelog(reader.result as string));
+    reader.onerror = () => showLog(file.name, []);
+    reader.readAsText(file);
   };
 
-  const onChangeTabSelectBox = (selectItem: string) => {
-    selectTab.current = selectItem === ALL_TABS ? "" : selectItem;
-  };
-
-  const onChangeCheckBox = (value: string, checked: boolean) => {
-    console.log({ value, checked });
-    if (checked) {
-      checkLevelList.current.push(value);
-    } else {
-      checkLevelList.current = checkLevelList.current.filter((item) => {
-        return item !== value;
-      });
-    }
-  };
-
-  const onChangeExcludeCheckBox = (_value: string, checked: boolean) => {
-    excludeMythosAndCredit.current = checked;
-  };
-
-  const onClickExecute = async () => {
-    setResultText(
-      grepDicelog(
-        dicelog.current,
-        selectName.current,
-        checkLevelList.current,
-        selectTab.current,
-      ),
-    );
-
-    const checks = collectGrowthChecks(
-      dicelog.current,
-      selectName.current,
-      selectTab.current,
-      {
-        excludeMythosAndCredit: excludeMythosAndCredit.current,
-      },
-    );
-    setGrowthChecks(checks);
-    setGrowthCheckText(formatGrowthChecks(selectName.current, checks));
-  };
+  // 空文字が「すべて」(タブで絞り込まない)
+  const tab = selectedTab === ALL_TABS ? "" : selectedTab;
+  const growthChecks = collectGrowthChecks(dicelog, selectedName, tab, {
+    excludeMythosAndCredit,
+  });
 
   return (
     <Template>
-      <div className="w-full lg:w-3/5">
+      <div className="w-full max-w-7xl">
         <ToolIntro
           title="CCFOLIA Log Grep"
           description="CCFOLIA から書き出したログを選ぶと、キャラクターごとの成功・失敗と成長チェックを抜き出します。"
           className="bg-[#0f3a30]"
           motif={<LogMotif />}
+          compact={fileName !== ""}
         />
-        <div className="flex gap-6 items-center flex-col ">
-          <FileInput label={"CCFOLIA LOG FILE"} readFile={readFile} />
-          <Select
-            selectList={nameList}
-            placeholder={CHARACTER_NAME}
-            ariaLabel={CHARACTER_NAME}
-            onChangeSelectBox={onChangeSelectBox}
-          />
-          <Select
-            key={fileVersion}
-            id="select-tab"
-            ariaLabel={TAB_NAME}
-            selectList={[ALL_TABS, ...tabList]}
-            defaultValue={ALL_TABS}
-            onChangeSelectBox={onChangeTabSelectBox}
-          />
-          <HorizontalCheckBox
-            label={SUCCESS_LEVEL}
-            checkItemList={LEVEL_LIST}
-            defaultCheckItemList={checkLevelList.current}
-            onChangeCheckBox={onChangeCheckBox}
-          />
-          <HorizontalCheckBox
-            label={GROWTH_CHECK}
-            checkItemList={[EXCLUDE_MYTHOS_AND_CREDIT]}
-            defaultCheckItemList={[EXCLUDE_MYTHOS_AND_CREDIT]}
-            onChangeCheckBox={onChangeExcludeCheckBox}
-          />
-          <SubmitButton
-            className="w-full"
-            onClick={() => {
-              onClickExecute();
-            }}
+        <LogDropZone
+          label={CCFOLIA_LOG_FILE}
+          fileName={fileName}
+          onSelectFile={readFile}
+        />
+        {errorMessage && (
+          <p
+            role="alert"
+            className="mt-3 text-sm font-medium text-rose-700 dark:text-rose-400"
           >
-            Submit
-          </SubmitButton>
-          <section className="w-full">
-            <h3 className="mb-2 font-semibold text-gray-900 dark:text-white">
-              {GREP_RESULT_HEADING}
-            </h3>
-            <CopyTextBox textList={resultText} />
-          </section>
-          <section className="w-full">
-            <h3 className="mb-2 font-semibold text-gray-900 dark:text-white flex items-center gap-1.5">
-              {GROWTH_CHECK_RESULT_HEADING}
-              <InfoTooltip
-                id="growth-check-description"
-                text={GROWTH_CHECK_DESCRIPTION}
+            {errorMessage}
+          </p>
+        )}
+        {fileName && (
+          <div className="mt-6 space-y-6">
+            <div className="flex flex-wrap items-start gap-x-8 gap-y-4">
+              <Select
+                label={TAB_NAME}
+                selectList={[ALL_TABS, ...grepTabnames(dicelog)]}
+                value={selectedTab}
+                onChangeSelectBox={setSelectedTab}
               />
-            </h3>
-            {/* 成長チェックは技能名だけなので短い。固定高にせず内容に合わせ、長いときだけスクロール */}
-            <CopyTextBox
-              textList={growthCheckText}
-              className="h-auto min-h-24 max-h-60"
-            />
-            {growthChecks.length > 0 && (
-              <details className="w-full mt-2">
-                <summary className="cursor-pointer text-sm font-semibold text-gray-900 dark:text-white">
-                  {GROWTH_CHECK_EVIDENCE}
-                </summary>
-                <ul className="mt-2 text-sm text-gray-700 dark:text-gray-300 space-y-1 break-all">
-                  {growthChecks.map(({ skill, evidence }) => (
-                    <li key={skill}>
-                      <span className="font-medium">{skill}</span>
-                      {" — "}
-                      {evidence.tab === "" ? "" : `[${evidence.tab}] `}
-                      {evidence.name} {evidence.content}
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            )}
-          </section>
-        </div>
+              <HorizontalCheckBox
+                label={SUCCESS_LEVEL}
+                checkItemList={LEVEL_LIST}
+                checkedItemList={levels}
+                onChangeCheckBox={(level, checked) =>
+                  setLevels((current) =>
+                    checked
+                      ? [...current, level]
+                      : current.filter((item) => item !== level),
+                  )
+                }
+              />
+              <HorizontalCheckBox
+                label={GROWTH_CHECK}
+                checkItemList={[EXCLUDE_MYTHOS_AND_CREDIT]}
+                checkedItemList={
+                  excludeMythosAndCredit ? [EXCLUDE_MYTHOS_AND_CREDIT] : []
+                }
+                onChangeCheckBox={(_value, checked) =>
+                  setExcludeMythosAndCredit(checked)
+                }
+              />
+            </div>
+            {/* 横に並ぶ欄は同じ高さに固定して下端を揃え、長い中身は欄の中でスクロールさせる */}
+            <div className="grid gap-6 lg:grid-cols-[19rem_minmax(0,1fr)] xl:grid-cols-[19rem_minmax(0,1fr)_17.5rem]">
+              <CharacterPicker
+                names={grepCharactername(dicelog)}
+                counts={countRolls(dicelog, tab)}
+                selectedName={selectedName}
+                onSelect={setSelectedName}
+              />
+              <CopyTextBox
+                title={GREP_RESULT_HEADING}
+                textList={grepDicelog(dicelog, selectedName, levels, tab)}
+                getLineClassName={getLogLineClassName}
+                className="max-h-[36rem] lg:h-[40rem] lg:max-h-none"
+              />
+              <CopyTextBox
+                title={GROWTH_CHECK_RESULT_HEADING}
+                titleAside={
+                  <InfoTooltip
+                    id="growth-check-description"
+                    text={GROWTH_CHECK_DESCRIPTION}
+                  />
+                }
+                textList={formatGrowthChecks(selectedName, growthChecks)}
+                className="max-h-[36rem] lg:col-span-2 xl:col-span-1 xl:h-[40rem] xl:max-h-none"
+              >
+                {growthChecks.length > 0 && (
+                  <details className="pt-3">
+                    <summary className="cursor-pointer text-sm font-semibold text-gray-900 dark:text-white">
+                      {GROWTH_CHECK_EVIDENCE}
+                    </summary>
+                    <ul className="mt-2 space-y-2 break-all text-xs leading-5 text-gray-700 dark:text-gray-300">
+                      {growthChecks.map(({ skill, evidence }) => (
+                        <li key={skill}>
+                          <span className="font-medium">{skill}</span>
+                          {" — "}
+                          {evidence.tab === "" ? "" : `[${evidence.tab}] `}
+                          {evidence.name} {evidence.content}
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
+              </CopyTextBox>
+            </div>
+          </div>
+        )}
       </div>
     </Template>
   );

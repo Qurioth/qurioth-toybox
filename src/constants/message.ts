@@ -1,5 +1,7 @@
 /** UI文言 */
-export const CHARACTER_NAME = "キャラクター名";
+export const CCFOLIA_LOG_FILE = "CCFOLIA LOG FILE";
+export const CCFOLIA_LOG_UNREADABLE =
+  "CCFOLIA のログとして読み込めませんでした。CCFOLIA から書き出した HTML か JSON を選んでください。";
 export const SUCCESS_LEVEL = "成功度";
 export const CHARACTER_SHEET_URL_INVALID = "URLの形式が不正です。";
 export const CHARACTER_SHEET_FETCH_FAILED =

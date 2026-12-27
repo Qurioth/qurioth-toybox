@@ -9,6 +9,8 @@ type Props = {
   className: string;
   /** 帯の右に敷く、ツールの中身を表す絵(ToolMotifs.tsx) */
   motif: ReactNode;
+  /** 1行の細い帯にする。結果が出たあと、場所を結果に譲りたいときに使う */
+  compact?: boolean;
 };
 
 /**
@@ -20,10 +22,19 @@ type Props = {
  * - `body > div > main > div > div > div > .flex { display: none !important; }`
  *   (ページのいちばん外側の要素の直下に置き、`flex` を付けておく。connection-table では表も隠れる)
  */
-const ToolIntro = ({ title, description, className, motif }: Props) => (
+const ToolIntro = ({
+  title,
+  description,
+  className,
+  motif,
+  compact = false,
+}: Props) => (
   <div
     className={cn(
-      "tool-intro relative isolate mx-auto mb-8 flex min-h-44 w-full max-w-7xl flex-col justify-end overflow-hidden rounded-l-md rounded-r-xl p-5 text-white sm:min-h-52 sm:p-8",
+      "tool-intro relative isolate mx-auto flex w-full max-w-7xl overflow-hidden rounded-l-md rounded-r-xl text-white",
+      compact
+        ? "mb-4 items-center gap-4 px-4 py-3"
+        : "mb-8 min-h-44 flex-col justify-end p-5 sm:min-h-52 sm:p-8",
       className,
     )}
   >
@@ -33,10 +44,21 @@ const ToolIntro = ({ title, description, className, motif }: Props) => (
     >
       {motif}
     </div>
-    <h1 className="text-2xl font-extrabold tracking-tight sm:text-4xl">
+    <h1
+      className={cn(
+        "font-extrabold tracking-tight",
+        compact ? "text-lg" : "text-2xl sm:text-4xl",
+      )}
+    >
       {title}
     </h1>
-    <p className="mt-2 text-sm leading-6 [word-break:auto-phrase] sm:max-w-[min(54%,34rem)] sm:text-base sm:leading-7">
+    <p
+      className={cn(
+        compact
+          ? "hidden text-xs text-white/80 lg:block"
+          : "mt-2 text-sm leading-6 [word-break:auto-phrase] sm:max-w-[min(54%,34rem)] sm:text-base sm:leading-7",
+      )}
+    >
       {description}
     </p>
   </div>
