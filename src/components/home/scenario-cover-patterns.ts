@@ -1,6 +1,7 @@
 import type {
   DitheringProps,
   DotOrbitProps,
+  GodRaysProps,
   MetaballsProps,
   NeuroNoiseProps,
 } from "@paper-design/shaders-react";
@@ -11,6 +12,7 @@ export type CoverPattern = { colorBack: string } & (
   | { type: "dithering"; params: DitheringProps }
   | { type: "dotOrbit"; params: DotOrbitProps }
   | { type: "metaballs"; params: MetaballsProps }
+  | { type: "godRays"; params: GodRaysProps }
 );
 
 /** 専用の模様が無いシナリオの表紙 */
@@ -66,6 +68,23 @@ export const COVER_PATTERNS: Record<string, CoverPattern> = {
       size: 0.42,
       scale: 1.15,
       offsetX: -0.22,
+      offsetY: 0.12,
+    },
+  },
+  // 夜の駅に入ってくる列車の前照灯
+  SilentJourney: {
+    type: "godRays",
+    colorBack: "#14201c",
+    params: {
+      colors: ["#e8b45cb3", "#c98a3a80", "#ffe9b899"],
+      colorBloom: "#ffcf7a",
+      bloom: 0.2,
+      intensity: 0.45,
+      density: 0.12,
+      spotty: 0.6,
+      midSize: 0.05,
+      midIntensity: 0.6,
+      offsetX: 0.18,
       offsetY: 0.12,
     },
   },

@@ -3,6 +3,7 @@
 import {
   Dithering,
   DotOrbit,
+  GodRays,
   Metaballs,
   NeuroNoise,
 } from "@paper-design/shaders-react";
@@ -35,6 +36,8 @@ const CoverPatternCanvas = ({ pattern, animated }: Props) => {
       return <DotOrbit {...pattern.params} {...common} />;
     case "metaballs":
       return <Metaballs {...pattern.params} {...common} />;
+    case "godRays":
+      return <GodRays {...pattern.params} {...common} />;
   }
 };
 
