@@ -6,7 +6,8 @@ export const npcs = {
     name: "ニコラオス 上須 大地",
     kana: "ニコラオス カミス ダイチ",
     portrait: {
-      src: "/images/agnus-dei-qui-tollis-peccata-mundi/daichi.png",
+      src: "/images/agnus-dei-qui-tollis-peccata-mundi/daichi.webp",
+      face: { x: 49, y: 10, width: 30 },
     },
     skills: [
       {
@@ -103,7 +104,8 @@ export const npcs = {
     name: "セシリア 空森 愛那",
     kana: "セシリア ソラモリ マナ",
     portrait: {
-      src: "/images/agnus-dei-qui-tollis-peccata-mundi/mana.png",
+      src: "/images/agnus-dei-qui-tollis-peccata-mundi/mana.webp",
+      face: { x: 50, y: 13, width: 34 },
     },
     skills: [
       {
@@ -224,7 +226,8 @@ export const npcs = {
     name: "藤波 帆乃夏",
     kana: "フジナミ ホノカ",
     portrait: {
-      src: "/images/agnus-dei-qui-tollis-peccata-mundi/honoka.png",
+      src: "/images/agnus-dei-qui-tollis-peccata-mundi/honoka.webp",
+      face: { x: 50, y: 12, width: 34 },
     },
     skills: [
       {

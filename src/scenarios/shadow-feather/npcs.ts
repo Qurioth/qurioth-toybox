@@ -5,6 +5,10 @@ export const npcs = {
   mai: {
     name: "野倉 舞",
     kana: "ノグラ マイ",
+    portrait: {
+      src: "/images/shadow-feather/mai.webp",
+      face: { x: 49, y: 11, width: 30 },
+    },
     skills: [
       {
         name: "オカルト",

@@ -5,6 +5,10 @@ export const npcs = {
   rona: {
     name: "古尾 路凪",
     kana: "フルオ ロナ",
+    portrait: {
+      src: "/images/palate-of-the-crawling/rona.webp",
+      face: { x: 50, y: 12, width: 32 },
+    },
     stats: [
       {
         abilities: [
@@ -77,6 +81,10 @@ export const npcs = {
   ruka: {
     name: "鈴花 瑠香",
     kana: "スズハナ ルカ",
+    portrait: {
+      src: "/images/palate-of-the-crawling/ruka.webp",
+      face: { x: 50, y: 11, width: 30 },
+    },
     skills: [
       {
         name: "医学",
@@ -199,6 +207,10 @@ export const npcs = {
   kagetsu: {
     name: "葉草 夏月",
     kana: "ハグサ カゲツ",
+    portrait: {
+      src: "/images/palate-of-the-crawling/kagetsu.webp",
+      face: { x: 51, y: 10, width: 30 },
+    },
     skills: [
       {
         name: "言いくるめ",

@@ -6,7 +6,8 @@ export const npcs = {
     name: "渡舟 好吉",
     kana: "ワタシブネ コウキチ",
     portrait: {
-      src: "/images/the-smile-of-the-bangs-less-goddess/kokichi.png",
+      src: "/images/the-smile-of-the-bangs-less-goddess/kokichi.webp",
+      face: { x: 48, y: 12, width: 30 },
     },
     skills: [
       {
@@ -134,7 +135,8 @@ export const npcs = {
   sacrifice: {
     name: "贄の女",
     portrait: {
-      src: "/images/the-smile-of-the-bangs-less-goddess/sacrifice.png",
+      src: "/images/the-smile-of-the-bangs-less-goddess/sacrifice.webp",
+      face: { x: 49, y: 10, width: 30 },
     },
     stats: [
       {

@@ -6,25 +6,32 @@ export const npcs = {
     name: "天城 雅信",
     kana: "あまぎ まさのぶ",
     portrait: {
-      src: "/images/das-dornröschen-des-wahnsinnigen-königs/masanobu.png",
+      src: "/images/das-dornröschen-des-wahnsinnigen-königs/masanobu.webp",
+      face: { x: 50, y: 10, width: 28 },
     },
   },
   satsuki: {
     name: "天城 沙月",
     kana: "あまぎ さつき",
     portrait: {
-      src: "/images/das-dornröschen-des-wahnsinnigen-königs/satsuki.png",
+      src: "/images/das-dornröschen-des-wahnsinnigen-königs/satsuki.webp",
+      face: { x: 49, y: 11, width: 30 },
     },
   },
   yukiko: {
     name: "桐原 由紀子",
     kana: "きりはら ゆきこ",
     portrait: {
-      src: "/images/das-dornröschen-des-wahnsinnigen-königs/yukiko.png",
+      src: "/images/das-dornröschen-des-wahnsinnigen-königs/yukiko.webp",
+      face: { x: 51, y: 10, width: 28 },
     },
   },
   sleepingPrincess: {
     name: "黄衣の眠り姫",
+    portrait: {
+      src: "/images/das-dornröschen-des-wahnsinnigen-königs/king-in-yellow.webp",
+      face: { x: 50, y: 12, width: 34 },
+    },
     stats: [
       {
         abilities: [

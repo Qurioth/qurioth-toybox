@@ -197,6 +197,10 @@ export const npcs = {
   qythaz: {
     name: "キーザ",
     kana: "Q'yth-az",
+    portrait: {
+      src: "/images/god-is-in-the-tv/qythaz.webp",
+      face: { x: 50, y: 18, width: 60 },
+    },
     stats: [
       {
         abilities: [

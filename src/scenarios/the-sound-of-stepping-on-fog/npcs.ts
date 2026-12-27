@@ -6,8 +6,8 @@ export const npcs = {
     name: "笹本 霧江",
     kana: "ササモト キリエ",
     portrait: {
-      src: "/images/the-sound-of-stepping-on-fog/kirie.png",
-      alt: "笹本霧江",
+      src: "/images/the-sound-of-stepping-on-fog/kirie.webp",
+      face: { x: 50, y: 10, width: 28 },
     },
     skills: [
       {
@@ -132,16 +132,16 @@ export const npcs = {
     name: "氷川 宗玄",
     kana: "ヒカワ ソウゲン",
     portrait: {
-      src: "/images/the-sound-of-stepping-on-fog/sogen.png",
-      alt: "氷川宗玄",
+      src: "/images/the-sound-of-stepping-on-fog/sogen.webp",
+      face: { x: 49, y: 8, width: 26 },
     },
   },
   toichiro: {
     name: "柊 藤一郎",
     kana: "ヒイラギ トウイチロウ",
     portrait: {
-      src: "/images/the-sound-of-stepping-on-fog/toichiro.png",
-      alt: "柊藤一郎",
+      src: "/images/the-sound-of-stepping-on-fog/toichiro.webp",
+      face: { x: 50, y: 9, width: 26 },
     },
   },
 } satisfies Record<string, ScenarioNpc>;

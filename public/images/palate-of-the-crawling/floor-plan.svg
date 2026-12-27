@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 752 891" width="1504" height="1782">
+  <title>古尾家の間取り図</title>
+  <!-- 座標は map.png（652×791）と同じ（水回りだけ配置を変更）。外側に 50 の余白 -->
+  <defs>
+    <radialGradient id="vig" cx="50%" cy="50%" r="70%">
+      <stop offset="0" stop-color="#211c16"/>
+      <stop offset="1" stop-color="#0c0a08"/>
+    </radialGradient>
+    <radialGradient id="shade" cx="50%" cy="50%" r="75%">
+      <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.32"/>
+    </radialGradient>
+    <pattern id="wood" width="96" height="24" patternUnits="userSpaceOnUse">
+      <rect width="96" height="24" fill="#4b4031"/>
+      <path d="M0 0H96M0 12H96M30 0V12M78 12V24" stroke="#3c3327" stroke-width="1" fill="none"/>
+    </pattern>
+    <pattern id="tile" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#4a4b42"/>
+      <path d="M0 0H16M0 0V16" stroke="#3a3b34" stroke-width="1" fill="none"/>
+    </pattern>
+    <pattern id="stone" width="24" height="24" patternUnits="userSpaceOnUse" x="542" y="12">
+      <rect width="24" height="24" fill="#57544c"/>
+      <path d="M0 0H24M0 0V24" stroke="#3f3d37" stroke-width="1.4" fill="none"/>
+    </pattern>
+  </defs>
+
+  <!-- 背景（透過にしたい場合はこの rect を削除） -->
+  <rect x="-50" y="-50" width="752" height="891" fill="url(#vig)"/>
+
+  <!-- 床 -->
+  <g id="floors">
+    <rect x="0" y="0" width="652" height="731" fill="url(#wood)"/>
+    <rect x="542" y="0" width="100" height="105" fill="url(#stone)"/>
+    <rect x="432" y="105" width="210" height="292" fill="url(#tile)"/>
+    <rect x="0" y="731" width="652" height="60" fill="#3d3b36"/>
+    <!-- 収納の中 -->
+    <rect x="11" y="12" width="46" height="210" fill="#2f281f"/>
+    <rect x="285" y="290" width="42" height="137" fill="#2f281f"/>
+    <!-- 上がり框 -->
+    <path d="M542 24V93" stroke="#cbbd99" stroke-width="2"/>
+  </g>
+
+  <!-- 家具 -->
+  <g id="furniture" fill="#786a53" stroke="#cbbd99" stroke-width="1.3" stroke-linejoin="round">
+    <!-- 寝室：キングサイズのベッド -->
+    <rect x="142" y="13" width="148" height="136" rx="3"/>
+    <rect x="142" y="13" width="148" height="7"/>
+    <rect x="165" y="22" width="47" height="17" rx="4" fill="#978869"/>
+    <rect x="220" y="22" width="51" height="17" rx="4" fill="#978869"/>
+    <path d="M142 42H290M142 42L157 55L290 42" fill="none"/>
+    <!-- 子ども部屋：机・椅子・ベッド -->
+    <rect x="59" y="247" width="26" height="40" rx="3"/>
+    <path d="M78 247V287" fill="none"/>
+    <rect x="15" y="238" width="44" height="65" rx="2"/>
+    <rect x="15" y="352" width="151" height="73" rx="3"/>
+    <path d="M23 352V425" fill="none"/>
+    <rect x="28" y="368" width="19" height="41" rx="4" fill="#978869"/>
+    <path d="M56 352V425" fill="none"/>
+    <!-- リビング：テレビ台・ローテーブル・ソファ -->
+    <rect x="23" y="525" width="31" height="108" rx="2"/>
+    <rect x="37" y="537" width="6" height="84" rx="1" fill="#1d1914"/>
+    <rect x="106" y="537" width="44" height="87" rx="3"/>
+    <rect x="191" y="500" width="63" height="150" rx="5"/>
+    <path d="M237 511V639M191 511H254M191 639H254M191 554H237M191 597H237" fill="none"/>
+    <!-- ダイニング：椅子・テーブル -->
+    <rect x="511" y="585" width="30" height="22" rx="4"/>
+    <rect x="568" y="585" width="30" height="22" rx="4"/>
+    <rect x="511" y="653" width="30" height="22" rx="4"/>
+    <rect x="568" y="653" width="30" height="22" rx="4"/>
+    <rect x="486" y="597" width="137" height="65" rx="5"/>
+    <!-- キッチン：食器棚・冷蔵庫・調理台 -->
+    <rect x="449" y="397" width="141" height="36"/>
+    <path d="M449 430H590M519 430V433" fill="none"/>
+    <rect x="596" y="397" width="43" height="46" rx="2" fill="#8d8a7e"/>
+    <path d="M596 437H639M602 440H612" fill="none"/>
+    <rect x="484" y="487" width="157" height="38"/>
+    <rect x="498" y="489" width="43" height="22" rx="2" fill="#2b261f"/>
+    <circle cx="509" cy="496" r="4.5" fill="none"/>
+    <circle cx="530" cy="496" r="4.5" fill="none"/>
+    <circle cx="519.500" cy="504" r="3.500" fill="none"/>
+    <rect x="584" y="489" width="49" height="22" rx="4" fill="#8d8a7e"/>
+    <circle cx="612" cy="503" r="2.500" fill="#2b261f"/>
+  </g>
+
+  <!-- 水回り -->
+  <g id="water" fill="#85857a" stroke="#cbbd99" stroke-width="1.3" stroke-linejoin="round">
+    <!-- 浴室：浴槽・洗い場のカウンターと椅子 -->
+    <rect x="519" y="120" width="119" height="56" rx="3"/>
+    <rect x="526" y="126" width="105" height="44" rx="10" fill="#5b6260"/>
+    <circle cx="622" cy="148" r="2.500" fill="#2b261f"/>
+    <path d="M515 180H642" fill="none"/>
+    <rect x="633" y="188" width="8" height="38" rx="1"/>
+    <rect x="613" y="200" width="14" height="14" rx="3"/>
+    <!-- トイレ：便器 -->
+    <rect x="460" y="118" width="27" height="14" rx="4"/>
+    <path d="M460 132V150Q461 168 473.500 168Q486 168 487 150V132Z"/>
+    <ellipse cx="473.500" cy="150" rx="8" ry="11" fill="#5b6260"/>
+    <!-- 洗面所：洗面台・洗濯機（手前をあけて並べる） -->
+    <rect x="522" y="343" width="62" height="42"/>
+    <rect x="532" y="349" width="42" height="27" rx="5" fill="#5b6260"/>
+    <circle cx="553" cy="370" r="2" fill="#2b261f"/>
+    <path d="M553 373V382" fill="none"/>
+    <rect x="591" y="337" width="47" height="47" rx="4"/>
+    <circle cx="614.500" cy="361" r="15" fill="#5b6260"/>
+  </g>
+
+  <rect x="0" y="0" width="652" height="731" fill="url(#shade)"/>
+
+  <!-- 壁 -->
+  <g id="walls" fill="#a89a7a">
+    <!-- 外周（上は玄関扉、下は掃き出し窓の分をあける） -->
+    <path d="M0 0H572V12H0ZM612 0H652V12H612Z"/>
+    <path d="M0 0H11V731H0ZM642 0H652V731H642Z"/>
+    <path d="M0 719H69V731H0ZM611 719H652V731H611Z"/>
+    <!-- 寝室・子ども部屋 -->
+    <path d="M51 12H63V20H51ZM51 208H63V222H51Z"/>
+    <path d="M0 222H332V234H0Z"/>
+    <path d="M321 12H332V174H321ZM321 213H332V238H321ZM321 276H332V427H321Z"/>
+    <path d="M279 284H332V296H279ZM279 284H291V310H279ZM279 416H291V427H279Z"/>
+    <path d="M0 427H230V438H0Z"/>
+    <!-- 玄関 -->
+    <path d="M530 12H542V24H530ZM530 93H542V105H530Z"/>
+    <!-- 水回り（上段：トイレと浴室、下段：洗面所） -->
+    <path d="M432 105H652V116H432Z"/>
+    <path d="M432 105H444V186H432ZM432 225H444V290H432ZM432 329H444V438H432Z"/>
+    <path d="M503 116H515V245H503Z"/>
+    <path d="M444 234H526V245H444ZM572 234H642V245H572Z"/>
+    <path d="M444 385H642V397H444Z"/>
+    <!-- ベランダの手すり -->
+    <path d="M0 731H11V791H0ZM642 731H652V791H642ZM0 780H652V791H0Z" fill="#6d6452"/>
+  </g>
+
+  <!-- 扉・窓 -->
+  <g id="doors" fill="none" stroke="#efe4c6" stroke-width="1.6">
+    <g fill="#2b251d">
+      <rect x="321.500" y="174" width="10" height="39"/>
+      <rect x="321.500" y="238" width="10" height="38"/>
+      <rect x="432.500" y="186" width="11" height="39"/>
+      <rect x="432.500" y="290" width="11" height="39"/>
+      <rect x="526" y="234.500" width="46" height="10"/>
+      <rect x="51.500" y="20" width="11" height="188"/>
+      <rect x="279.500" y="310" width="11" height="106"/>
+      <rect x="230" y="427.500" width="202" height="10"/>
+      <rect x="572" y="0.500" width="40" height="11"/>
+    </g>
+    <!-- 開き戸 -->
+    <path d="M321 213H283A38 39 0 0 1 321 174"/>
+    <path d="M321 238H283A38 38 0 0 0 321 276"/>
+    <path d="M444 225H482A38 39 0 0 0 444 186"/>
+    <path d="M444 329H482A38 39 0 0 0 444 290"/>
+    <!-- 玄関扉（外開き） -->
+    <path d="M612 0V-40A40 40 0 0 0 572 0"/>
+    <!-- 折れ戸 -->
+    <path d="M63 20L108 44L63 68M63 159L108 183L63 208"/>
+    <path d="M279 310L254 324L279 338M279 388L254 402L279 416"/>
+    <path d="M526 234L537.500 212L549 234"/>
+    <!-- リビングの引き戸 -->
+    <path d="M230 430.500H334M328 434.500H432"/>
+    <!-- 掃き出し窓 -->
+    <g stroke="#b9c4b8">
+      <rect x="69" y="719.500" width="542" height="11" fill="#39403c"/>
+      <path d="M69 723H208M200 727H344M336 723H480M472 727H611"/>
+    </g>
+  </g>
+
+  <!-- 部屋名（不要ならこの g を削除） -->
+  <g id="labels" fill="#f3ead2" stroke="#1d1812" stroke-width="3" paint-order="stroke" stroke-linejoin="round"
+     font-family="'Yu Gothic','Noto Sans JP','Meiryo',sans-serif" font-size="17" font-weight="500" letter-spacing="1" text-anchor="middle">
+    <text x="190" y="190">寝室</text>
+    <text x="172" y="318">子ども部屋</text>
+    <text x="382" y="222">廊下</text>
+    <text x="592" y="64">玄関</text>
+    <text x="584" y="213">浴室</text>
+    <text x="552" y="302">洗面所</text>
+    <text x="474" y="182" font-size="11">トイレ</text>
+    <text x="350" y="582">リビング</text>
+    <text x="528" y="466">キッチン</text>
+    <text x="555" y="562">ダイニング</text>
+    <text x="326" y="762">ベランダ</text>
+  </g>
+</svg>

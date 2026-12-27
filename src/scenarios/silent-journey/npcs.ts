@@ -6,14 +6,16 @@ export const npcs = {
     name: "Galley Bruit",
     kana: "ギャリー・ブライト",
     portrait: {
-      src: "/images/silent-journey/galley.png",
+      src: "/images/silent-journey/galley.webp",
+      face: { x: 49, y: 10, width: 32 },
     },
   },
   elle: {
     name: "Elle Hamilton Kneler",
     kana: "エル・ハミルトン・ネラー",
     portrait: {
-      src: "/images/silent-journey/elle.png",
+      src: "/images/silent-journey/elle.webp",
+      face: { x: 47, y: 12, width: 30 },
     },
     skills: [
       {
@@ -126,7 +128,8 @@ export const npcs = {
     name: "Stefano Giorgio Henson",
     kana: "ステファノ・ジョルジョ・ヘンソン",
     portrait: {
-      src: "/images/silent-journey/stefano.png",
+      src: "/images/silent-journey/stefano.webp",
+      face: { x: 49, y: 8, width: 28 },
     },
     skills: [
       {

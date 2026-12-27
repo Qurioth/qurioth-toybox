@@ -5,6 +5,10 @@ export const npcs = {
   aki: {
     name: "黒戸 亜記",
     kana: "クロト アキ",
+    portrait: {
+      src: "/images/nocturne/aki.webp",
+      face: { x: 49, y: 11, width: 30 },
+    },
     skills: [
       {
         name: "言いくるめ",
@@ -115,6 +119,10 @@ export const npcs = {
   kagetsu: {
     name: "葉草 夏月",
     kana: "ハグサ カゲツ",
+    portrait: {
+      src: "/images/nocturne/kagetsu.webp",
+      face: { x: 51, y: 10, width: 30 },
+    },
     skills: [
       {
         name: "言いくるめ",
@@ -233,6 +241,10 @@ export const npcs = {
   misago: {
     name: "出雲 美砂 / Misago",
     kana: "イズモ ミサゴ",
+    portrait: {
+      src: "/images/nocturne/misago.webp",
+      face: { x: 50, y: 12, width: 32 },
+    },
     skills: [
       {
         name: "隠密",
@@ -347,6 +359,10 @@ export const npcs = {
   nagare: {
     name: "芽句 流",
     kana: "メク ナガレ",
+    portrait: {
+      src: "/images/nocturne/nagare.webp",
+      face: { x: 48, y: 10, width: 28 },
+    },
     skills: [
       {
         name: "機械修理",
@@ -461,6 +477,10 @@ export const npcs = {
   yasuna: {
     name: "守部 保奈",
     kana: "モリベ ヤスナ",
+    portrait: {
+      src: "/images/nocturne/yasuna.webp",
+      face: { x: 50, y: 12, width: 32 },
+    },
   },
   formlessSpawn: {
     name: "ツァトゥグァの無形の落とし子",
