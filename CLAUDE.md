@@ -47,7 +47,7 @@ CI もそこから読み取る([ADR-0010](docs/adr/0010-adopt-mise-for-node-vers
 - MDX: `@next/mdx`(シナリオの専用ページ `src/scenarios/<slug>/content.mdx`。設定は `next.config.mjs`、
   要素と部品の対応は `src/mdx-components.tsx`)
 - フローチャート: `mermaid`(シナリオの専用ページで、図のあるページでだけクライアントで読み込む)
-- シェーダー: `@paper-design/shaders-react`(トップページ・シナリオの一覧と詳細に出す表紙の模様。シナリオごとの模様は
+- シェーダー: `@paper-design/shaders-react`(トップページ・TRPG の入口・シナリオの一覧と詳細に出す表紙の模様など。シナリオごとの模様は
   `src/components/home/scenario-cover-patterns.ts` に書く。
   [ADR-0020](docs/adr/0020-shader-scenario-covers.md))
 - 写真: Cloudflare R2 に置き、`workers/photo/` の Worker で `*.workers.dev` から配信する。
@@ -90,8 +90,8 @@ workers/photo/    写真を R2 から配信する Cloudflare Worker(Next.js と�
 - `scenario` — 自作シナリオの一覧・詳細(`src/data/scenario` の Markdown を描画)。
 - `replay` — YouTube のリプレイ動画/配信のまとめ。
 
-新しいツールを追加する際も、`toolCards` / `libraryCards` のようなカード形式で `trpg/page.tsx` の
-入口から辿れるようにするのがこのリポジトリの慣習。
+新しいツールを追加する際は、`trpg/page.tsx` の `toolCards` に足して入口から辿れるようにするのが
+このリポジトリの慣習。
 
 ### シナリオデータ(`src/data/scenario`)
 
