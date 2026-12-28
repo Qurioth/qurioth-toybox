@@ -75,7 +75,9 @@ const list: {
     summary:
       "現代日本。バーチャルYouTuber 天戌 ノアの配信を見ていると、彼女が探索者たちの名前を呼ぶ。",
     page: () =>
-      import("@/scenarios/the-prisoner-in-the-glass-cage-dreams-in-the-sea-of-stars"),
+      import(
+        "@/scenarios/the-prisoner-in-the-glass-cage-dreams-in-the-sea-of-stars"
+      ),
   },
   BubbleOnWetHands: {
     system: "クトゥルフ神話TRPG 7版",
