@@ -53,11 +53,11 @@ const list: {
       max: 5,
     },
     playTimeHours: {
-      min: 5,
-      max: 6,
+      min: 6,
+      max: 7,
     },
     summary:
-      "1月の現代の日本。探索者たちは路上で倒れていた占い師の喜瀬 明日菜を介抱することから始まる。",
+      "1月の現代の日本。探索者たちは路上で倒れていた女性を介抱することから始まる。",
     page: () => import("@/scenarios/god-is-in-the-tv"),
   },
   ThePrisonerInTheGlassCageDreamsInTheSeaOfStars: {
@@ -75,9 +75,7 @@ const list: {
     summary:
       "現代日本。バーチャルYouTuber 天戌 ノアの配信を見ていると、彼女が探索者たちの名前を呼ぶ。",
     page: () =>
-      import(
-        "@/scenarios/the-prisoner-in-the-glass-cage-dreams-in-the-sea-of-stars"
-      ),
+      import("@/scenarios/the-prisoner-in-the-glass-cage-dreams-in-the-sea-of-stars"),
   },
   BubbleOnWetHands: {
     system: "クトゥルフ神話TRPG 7版",
