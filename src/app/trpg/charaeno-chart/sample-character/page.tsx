@@ -6,7 +6,6 @@ import CharacterCard from "@/components/CharacterCard";
 import PillLink from "@/components/PillLink";
 import Template from "@/components/Template";
 import ToolIntro from "@/components/ToolIntro";
-import { RadarMotif } from "@/components/ToolMotifs";
 import { toCardDataFrom7th } from "@/utils/character-card-utils";
 import { cn } from "@/utils/class-utils";
 import SamplePortrait, { SAMPLE_TILE_CLASS } from "../SamplePortrait";
@@ -35,7 +34,7 @@ const SampleViewer = () => {
               className={cn(
                 SAMPLE_TILE_CLASS,
                 "xl:aspect-auto",
-                isSelected && "ring-2 ring-pink-400",
+                isSelected && "ring-2 ring-sky-400",
               )}
             >
               <SamplePortrait
@@ -64,8 +63,6 @@ export default function SampleCharacterPage() {
         <ToolIntro
           title="Sample Characters"
           description="立ち絵を選ぶと、そのキャラクターのカードが出ます。Charaeno のシートを読み込んだときの見え方です。"
-          className="bg-[#1e2150]"
-          motif={<RadarMotif />}
         />
         {/* useSearchParams を使う部分は、静的に書き出すために Suspense で囲む必要がある */}
         <Suspense fallback={<div className="min-h-[452px]" />}>

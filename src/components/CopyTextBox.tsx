@@ -46,7 +46,7 @@ const CopyTextBox = (props: {
           type="button"
           onClick={handleCopy}
           aria-label={`${title}をコピー`}
-          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium text-emerald-700 hover:bg-emerald-600/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-300"
+          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium text-sky-700 hover:bg-sky-600/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:text-sky-300"
         >
           <Icon aria-hidden="true" className="size-4" />
           <span aria-live="polite">{copied ? "コピーしました" : "コピー"}</span>

@@ -4,7 +4,7 @@ import { cn } from "@/utils/class-utils";
 
 /** 立ち絵のタイルの枠。中に SamplePortrait を入れるボタンやリンクに付ける */
 export const SAMPLE_TILE_CLASS =
-  "group relative isolate block aspect-square overflow-hidden rounded-lg bg-gradient-to-b from-indigo-200 to-slate-300 text-left text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-2 dark:from-[#2c3170] dark:to-slate-900 dark:focus-visible:ring-offset-slate-900";
+  "group relative isolate block aspect-square overflow-hidden rounded-lg bg-zinc-300 text-left text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 dark:bg-slate-800 dark:focus-visible:ring-offset-slate-900";
 
 type Props = {
   investigator: Investigator;

@@ -313,7 +313,7 @@ MP          13      13       0       0
     const switchToFile = () =>
       userEvent
         .setup()
-        .click(screen.getByRole("button", { name: "いあきゃらのファイル" }));
+        .click(screen.getByRole("button", { name: "いあきゃら" }));
 
     const uploadText = async (text: string) => {
       const file = new File([text], "character.txt", { type: "text/plain" });
@@ -343,7 +343,7 @@ MP          13      13       0       0
 
       await userEvent
         .setup()
-        .click(screen.getByRole("button", { name: "Charaeno の URL" }));
+        .click(screen.getByRole("button", { name: "Charaeno" }));
 
       expect(
         screen.getByLabelText("キャラクターシートの URL"),
@@ -373,7 +373,7 @@ MP          13      13       0       0
 
       await userEvent
         .setup()
-        .click(screen.getByRole("button", { name: "Charaeno の URL" }));
+        .click(screen.getByRole("button", { name: "Charaeno" }));
 
       expect(screen.getAllByText("文字太郎")).not.toHaveLength(0);
     });
