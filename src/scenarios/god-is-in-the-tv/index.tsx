@@ -5,24 +5,24 @@ import Content from "./content.mdx";
 
 /** 進行の流れ。本文の章立てから起こしたもの */
 const PROGRESS_CHART = `flowchart TD
-  intro["シナリオの導入<br/>倒れていた明日菜を介抱"] --> dream["その夜の悪夢<br/>テレビにキーザの映像"]
-  dream --> shadow["忍び寄る影<br/>画面に結晶が映り込む"]
-  shadow --> shop["喜瀬の店<br/>忘れ物を届け、羊介の話を聞く"]
-  shop -. 奥の部屋を覗く .-> backroom["奥の部屋<br/>原石・スケジュール表・ノート"]
-  backroom -.-> man
+  intro["シナリオの導入<br/>倒れていた明日菜を介抱"] --> dream["その夜の悪夢<br/>テレビに水晶の映像"]
+  dream --> shadow["忍び寄る影"]
+  shadow --> shop["喜瀬の店<br/>落とし物を届け、羊介の話を聞く"]
   shop --> man["水晶に蝕まれた者<br/>店を出た直後に遭遇"]
   man --> meet["羊介との対面<br/>鼓星テレビの応接室"]
-  meet --> research["調査 (1日2箇所まで)<br/>テレビ局／街に広がる異変<br/>日数とともに鉱物化が進行"]
+  meet --> research["テレビ局や街を調査"]
   research --> confront["羊介を問い詰める<br/>結晶化した羊介との戦闘"]
   confront -- ストラップを外す --> saved["羊介が人間の姿に戻る"]
-  confront -. 殺害する .-> police["警察に追われる"]
-  saved --> revisit["再び喜瀬の店へ<br/>日記・『ロングブリッジの日誌』・付箋 A／B"]
-  police --> revisit
-  revisit --> climax["クライマックス<br/>鼓星テレビの屋上で招来の儀式<br/>結晶体2体をかわし、5ラウンド以内に止める"]
-  climax -- 儀式を完成前に止める --> ed1["ED1 放送事故"]
-  climax -- 止められない --> battle["キーザとの戦闘<br/>大音量・退散の呪文"]
+  research -. 明日菜を問い詰める .-> escape["明日菜が姿を消す"]
+  saved --> revisit["再び喜瀬の店へ"]
+  confront -. 殺害する .-> revisit
+  escape -.-> revisit
+  revisit --> climax["クライマックス"]
+  climax -- 儀式を完成前に止める --> ed1["ED1 沈黙の電波"]
+  climax -- 止められない --> battle["キーザとの戦闘"]
   climax -. 付箋 A を唱える .-> battle
-  battle -- 撃退する --> ed2["ED2 顕現"]`;
+  battle -- 撃退する --> ed2["ED2 鐘の鳴る夜明け"]
+  battle -- 逃げ延びる --> ed3["ED3 石の歌う街"]`;
 
 /**
  * 「God is in the TV」の専用ページ。
