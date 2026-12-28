@@ -2,27 +2,10 @@ import { FileUp } from "lucide-react";
 import { type DragEvent, useState } from "react";
 import { cn } from "@/utils/class-utils";
 
-/** 枠の色。ページの帯の色に合わせて選ぶ */
-const TONES = {
-  emerald: {
-    frame:
-      "focus-within:ring-emerald-500 hover:border-emerald-600 hover:bg-emerald-600/5 dark:hover:border-emerald-400",
-    dragging: "border-emerald-600 bg-emerald-600/10 dark:border-emerald-400",
-    text: "text-emerald-700 dark:text-emerald-300",
-  },
-  indigo: {
-    frame:
-      "focus-within:ring-indigo-500 hover:border-indigo-600 hover:bg-indigo-600/5 dark:hover:border-indigo-400",
-    dragging: "border-indigo-600 bg-indigo-600/10 dark:border-indigo-400",
-    text: "text-indigo-700 dark:text-indigo-300",
-  },
-};
-
 type Props = {
   label: string;
   /** 枠の中に出す、選べるファイルの説明。省くと1行の細い枠になる */
   hint?: string;
-  tone: keyof typeof TONES;
   /** 読み込み済みのファイル名。あるときは「別のファイルに替える」ための細い枠になる */
   fileName?: string;
   onSelectFile: (file: File) => void;
@@ -33,7 +16,6 @@ type Props = {
 const FileDropZone = ({
   label,
   hint,
-  tone,
   fileName,
   onSelectFile,
   className,
@@ -59,14 +41,13 @@ const FileDropZone = ({
       onDragLeave={() => setIsDragging(false)}
       onDrop={handleDrop}
       className={cn(
-        "flex w-full cursor-pointer items-center rounded-xl border-2 border-dashed border-zinc-300 text-zinc-700 transition-colors focus-within:ring-2 dark:border-slate-600 dark:text-zinc-200",
-        TONES[tone].frame,
+        "flex w-full cursor-pointer items-center rounded-xl border-2 border-dashed border-zinc-300 text-zinc-700 transition-colors focus-within:ring-2 focus-within:ring-sky-400 hover:border-zinc-500 dark:border-slate-600 dark:hover:border-slate-400 dark:text-zinc-200",
         fileName && "justify-between gap-4 px-4 py-3",
         !fileName &&
           (hint
             ? "min-h-56 flex-col justify-center gap-3 p-6 text-center"
             : "justify-center gap-2 px-3 text-sm"),
-        isDragging && TONES[tone].dragging,
+        isDragging && "border-sky-500 bg-sky-500/10 dark:border-sky-400",
         className,
       )}
     >
@@ -90,7 +71,7 @@ const FileDropZone = ({
           <span className="min-w-0 truncate text-sm font-semibold">
             {fileName}
           </span>
-          <span className={cn("shrink-0 text-sm", TONES[tone].text)}>
+          <span className="shrink-0 text-sm underline underline-offset-4">
             別のファイルを選ぶ
           </span>
         </>
@@ -99,9 +80,8 @@ const FileDropZone = ({
           <FileUp
             aria-hidden="true"
             className={cn(
-              "shrink-0",
+              "shrink-0 text-zinc-500 dark:text-zinc-400",
               hint ? "size-9" : "size-5",
-              TONES[tone].text,
             )}
           />
           <span className="font-semibold">

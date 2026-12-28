@@ -47,9 +47,9 @@ const CharacterPicker = ({ names, counts, selectedName, onSelect }: Props) => {
         aria-pressed={name === selectedName}
         onClick={() => onSelect(name)}
         className={cn(
-          "flex w-full items-center rounded-lg py-2 pl-3 pr-1 text-left text-sm text-zinc-900 transition-colors hover:bg-emerald-600/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-500 dark:text-white",
+          "flex w-full items-center rounded-lg py-2 pl-3 pr-1 text-left text-sm text-zinc-900 transition-colors hover:bg-sky-600/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-500 dark:text-white",
           name === selectedName &&
-            "bg-emerald-600/15 font-bold shadow-[inset_3px_0_0] shadow-emerald-600 dark:bg-emerald-400/15 dark:shadow-emerald-400",
+            "bg-sky-600/15 font-bold shadow-[inset_3px_0_0] shadow-sky-600 dark:bg-sky-400/15 dark:shadow-sky-400",
         )}
       >
         <span className="min-w-0 flex-1 truncate">{name}</span>

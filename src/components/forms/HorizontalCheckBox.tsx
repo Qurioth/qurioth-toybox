@@ -20,7 +20,7 @@ const HorizontalCheckBox = (props: {
             <input
               type="checkbox"
               checked={checkedItemList.includes(checkItem)}
-              className="size-4 rounded border-gray-300 bg-gray-100 text-emerald-700 focus:ring-2 focus:ring-emerald-500 dark:border-gray-500 dark:bg-gray-600"
+              className="size-4 rounded border-gray-300 bg-gray-100 text-sky-700 focus:ring-2 focus:ring-sky-500 dark:border-gray-500 dark:bg-gray-600"
               onChange={(event) =>
                 onChangeCheckBox(checkItem, event.target.checked)
               }

@@ -1,4 +1,3 @@
-import { ArrowRight, ChartNoAxesCombined, Search, Table2 } from "lucide-react";
 import Link from "next/link";
 import EntranceSection from "@/components/entrance/EntranceSection";
 import VideoLink from "@/components/entrance/VideoLink";
@@ -30,23 +29,17 @@ const toolCards = [
     title: "CCFOLIA Log Grep",
     href: "/trpg/ccfolia-grep",
     description: "CCFOLIA のダイスログから、キャラクターごとの成功と失敗を集計",
-    meta: "すべてのシステム",
-    icon: Search,
   },
   {
     title: "CoC Character Chart Card",
     href: "/trpg/charaeno-chart",
     description:
       "Charaeno・いあきゃらのキャラクターのステータスをレーダーチャートで表示",
-    meta: "クトゥルフ神話TRPG",
-    icon: ChartNoAxesCombined,
   },
   {
     title: "Connection Table",
     href: "/trpg/connection-table",
-    description: "キャラクターどうしのつながりを表で管理",
-    meta: "ふしぎもののけRPG ゆうやけこやけ",
-    icon: Table2,
+    description: "「ふしぎもののけRPG ゆうやけこやけ」のつながりを表で管理",
   },
 ];
 
@@ -115,32 +108,18 @@ export default function TrpgPage() {
 
         <EntranceSection id="trpg-tools" title="Tools">
           <ul className="divide-y divide-zinc-300 border-y border-zinc-300 dark:divide-slate-700 dark:border-slate-700">
-            {toolCards.map(({ title, href, description, meta, icon: Icon }) => (
+            {toolCards.map(({ title, href, description }) => (
               <li key={href}>
                 <Link
                   href={href}
-                  className="group flex items-center gap-4 py-4 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-400"
+                  className="group grid gap-x-6 gap-y-1 py-4 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-400 sm:grid-cols-[17rem_minmax(0,1fr)] sm:items-baseline"
                 >
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300">
-                    <Icon aria-hidden="true" size={22} />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-baseline gap-x-3">
-                      <h3 className="font-extrabold text-gray-950 dark:text-white">
-                        {title}
-                      </h3>
-                      <span className="text-xs text-sky-700 dark:text-sky-300">
-                        {meta}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-sm leading-6 text-gray-600 dark:text-gray-300">
-                      {description}
-                    </p>
-                  </div>
-                  <ArrowRight
-                    aria-hidden="true"
-                    className="size-5 shrink-0 text-gray-400 transition-transform group-hover:translate-x-1"
-                  />
+                  <h3 className="font-extrabold text-gray-950 underline-offset-4 group-hover:underline dark:text-white">
+                    {title}
+                  </h3>
+                  <p className="text-sm leading-6 text-gray-600 dark:text-gray-300">
+                    {description}
+                  </p>
                 </Link>
               </li>
             ))}

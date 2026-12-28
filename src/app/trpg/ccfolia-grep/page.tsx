@@ -8,7 +8,6 @@ import Select from "@/components/forms/Select";
 import InfoTooltip from "@/components/InfoTooltip";
 import Template from "@/components/Template";
 import ToolIntro from "@/components/ToolIntro";
-import { LogMotif } from "@/components/ToolMotifs";
 import { DICELOG_RESULT } from "@/constants/dicelog";
 import {
   ALL_TABS,
@@ -103,14 +102,11 @@ export default function CcfoliaGrepPage() {
         <ToolIntro
           title="CCFOLIA Log Grep"
           description="CCFOLIA から書き出したログを選ぶと、キャラクターごとの成功・失敗と成長チェックを抜き出します。"
-          className="bg-[#0f3a30]"
-          motif={<LogMotif />}
           compact={fileName !== ""}
         />
         <FileDropZone
           label={CCFOLIA_LOG_FILE}
           hint="CCFOLIA から書き出した HTML か JSON。ファイルはこのブラウザの中だけで読みます。"
-          tone="emerald"
           fileName={fileName}
           onSelectFile={readFile}
         />

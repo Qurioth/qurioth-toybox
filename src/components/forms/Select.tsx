@@ -14,7 +14,7 @@ const Select = (props: {
       <select
         value={value}
         onChange={(event) => onChangeSelectBox(event.target.value)}
-        className="block w-full min-w-40 rounded-lg border border-zinc-300 bg-white py-2 pl-3 pr-9 text-sm text-zinc-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 dark:border-slate-600 dark:bg-slate-800 dark:text-zinc-200"
+        className="block w-full min-w-40 rounded-lg border border-zinc-300 bg-white py-2 pl-3 pr-9 text-sm text-zinc-800 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 dark:border-slate-600 dark:bg-slate-800 dark:text-zinc-200"
       >
         {selectList.map((selectItem) => (
           <option key={selectItem} value={selectItem}>

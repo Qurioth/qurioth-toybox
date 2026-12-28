@@ -5,7 +5,6 @@ import FileDropZone from "@/components/forms/FileDropZone";
 import SubmitButton from "@/components/forms/SubmitButton";
 import Template from "@/components/Template";
 import ToolIntro from "@/components/ToolIntro";
-import { RadarMotif } from "@/components/ToolMotifs";
 import {
   CHARACTER_SHEET_FETCH_FAILED,
   CHARACTER_SHEET_UNEXPECTED_FORMAT,
@@ -45,8 +44,8 @@ type Inputs = {
 type InputMode = "url" | "file";
 
 const INPUT_MODES: { mode: InputMode; label: string }[] = [
-  { mode: "url", label: "Charaeno の URL" },
-  { mode: "file", label: "いあきゃらのファイル" },
+  { mode: "url", label: "Charaeno" },
+  { mode: "file", label: "いあきゃら" },
 ];
 
 /**
@@ -164,21 +163,18 @@ export default function CharaenoChartPage() {
         <ToolIntro
           title="CoC Character Chart Card"
           description="Charaeno のシートの URL か、いあきゃら(7版)でテキスト出力したファイルから、能力値のレーダーチャートを作ります。"
-          className="bg-[#1e2150]"
-          motif={<RadarMotif />}
           compact={isCardShown}
         />
         <div
           className={cn(
-            "mb-6 w-full rounded-xl border border-zinc-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-950 sm:p-6",
-            // カードが出たあとは1行に縮めて残し、続けて別のキャラクターを読み込めるようにする
-            isCardShown &&
-              "chart-extra flex flex-col gap-3 p-3 dark:bg-slate-950 sm:p-3 md:flex-row md:items-start",
+            "mb-8 w-full",
+            // カードが出たあとは見出しを省いて低くし、欄は残して、続けて別のキャラクターを読み込めるようにする
+            isCardShown && "chart-extra mb-6 flex flex-col gap-4",
           )}
         >
-          <fieldset className={isCardShown ? "shrink-0" : "mb-5"}>
+          <fieldset className={isCardShown ? undefined : "mb-5"}>
             <legend className="sr-only">読み込み元</legend>
-            <div className="grid grid-cols-2 gap-1 rounded-lg bg-zinc-100 p-1 dark:bg-slate-800">
+            <div className="flex gap-6 border-b border-zinc-300 dark:border-slate-700">
               {INPUT_MODES.map(({ mode, label }) => (
                 <button
                   key={mode}
@@ -186,9 +182,9 @@ export default function CharaenoChartPage() {
                   aria-pressed={mode === inputMode}
                   onClick={() => changeInputMode(mode)}
                   className={cn(
-                    "rounded-md px-2 py-2 text-xs font-medium text-zinc-600 sm:text-sm transition-colors hover:text-zinc-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-zinc-300 dark:hover:text-white",
+                    "-mb-px border-b-2 border-transparent py-2.5 text-sm text-zinc-500 transition-colors hover:text-zinc-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 dark:text-zinc-400 dark:hover:text-white",
                     mode === inputMode &&
-                      "bg-white font-bold text-zinc-950 shadow-sm dark:bg-indigo-600 dark:text-white",
+                      "border-zinc-950 font-bold text-zinc-950 dark:border-white dark:text-white",
                   )}
                 >
                   {label}
@@ -197,7 +193,7 @@ export default function CharaenoChartPage() {
             </div>
           </fieldset>
           {inputMode === "url" ? (
-            <form onSubmit={handleSubmit(onSubmit)} className="min-w-0 flex-1">
+            <form onSubmit={handleSubmit(onSubmit)}>
               <label
                 htmlFor="character_sheet_url"
                 className={cn(
@@ -211,7 +207,7 @@ export default function CharaenoChartPage() {
                 <input
                   type="url"
                   id="character_sheet_url"
-                  className="block w-full min-w-0 flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-500"
+                  className="block w-full min-w-0 flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-500"
                   placeholder="https://charaeno.com/7th/…"
                   required
                   // 続けて別の URL を貼れるよう、前の URL を選択しておく
@@ -225,10 +221,7 @@ export default function CharaenoChartPage() {
                     },
                   })}
                 />
-                <SubmitButton
-                  disabled={isSubmitting}
-                  className="shrink-0 bg-indigo-600 hover:bg-indigo-700 focus:ring-indigo-300 disabled:opacity-60 dark:bg-indigo-600 dark:hover:bg-indigo-500 dark:focus:ring-indigo-800"
-                >
+                <SubmitButton disabled={isSubmitting} className="shrink-0">
                   {isSubmitting ? "読み込み中…" : "読み込む"}
                 </SubmitButton>
               </div>
@@ -239,7 +232,7 @@ export default function CharaenoChartPage() {
               )}
             </form>
           ) : (
-            <div className="min-w-0 flex-1">
+            <div>
               <p
                 className={cn(
                   "mb-2 text-sm font-semibold text-zinc-700 dark:text-zinc-200",
@@ -251,7 +244,6 @@ export default function CharaenoChartPage() {
               {/* 切り替えても枠の大きさが変わらないよう、URL の入力欄(スマホではボタンも含む)と高さを揃える */}
               <FileDropZone
                 label="いあきゃらのテキストファイル"
-                tone="indigo"
                 onSelectFile={readIacharaFile}
                 className="h-[94px] rounded-lg border sm:h-[42px]"
               />

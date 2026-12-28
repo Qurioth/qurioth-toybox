@@ -2,7 +2,6 @@
 
 import Template from "@/components/Template";
 import ToolIntro from "@/components/ToolIntro";
-import { TieMotif } from "@/components/ToolMotifs";
 import {
   CONNECTION_LIST,
   STRENGTH_LIST,
@@ -36,8 +35,6 @@ export default function ConnectionTablePage() {
         <ToolIntro
           title="Connection Table"
           description="「ふしぎもののけRPG ゆうやけこやけ」のつながりを書き込む表です。内容はこのブラウザに自動で残ります。"
-          className="bg-[#5b2a12]"
-          motif={<TieMotif />}
         />
         <div className="flex flex-col gap-6 rounded-lg border border-gray-200 bg-white p-4 shadow-sm dark:bg-slate-950 sm:p-6">
           <datalist id={CONNECTION_DATALIST_ID}>
